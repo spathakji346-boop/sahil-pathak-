@@ -1,1297 +1,1089 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gitesh & Sujata — Sacred Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --sky-top: #cfe9fb;
-      --sky-mid: #e6f4fd;
-      --sky-soft: #f5faff;
-      --gold: #c99738;
-      --gold-light: #e7c677;
-      --gold-dark: #9c6f1e;
-      --royal-blue: #12487a;
-      --deep-navy: #07223d;
-      --text-dark: #162638;
-      --text-muted: #52677d;
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --border-soft: rgba(18, 72, 122, 0.14);
-      --shadow-soft: 0 18px 42px rgba(12, 52, 92, 0.09);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecuDev Pro by Sahil Pathak</title>
+<meta name="description" content="SecuDev Pro by Sahil Pathak — enterprise-grade developer and security toolkit: IP intelligence, password auditor, SHA-256 hashing, Base64/URL encoding and JSON formatting.">
+<meta name="author" content="Sahil Pathak">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z'/%3E%3Cpath fill='%23070b14' d='M27 40 18 31l4-4 5 5 15-15 4 4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14;
+  --bg2:#0c1222;
+  --glass:rgba(255,255,255,.045);
+  --glass-strong:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09);
+  --border-hi:rgba(34,211,238,.45);
+  --text:#e6ebf5;
+  --muted:#8b96ad;
+  --cyan:#22d3ee;
+  --violet:#8b5cf6;
+  --green:#22c55e;
+  --amber:#f59e0b;
+  --red:#ef4444;
+  --grad:linear-gradient(135deg,#22d3ee 0%,#8b5cf6 100%);
+  --radius:18px;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+/* animated background */
+.bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 22s ease-in-out infinite}
+.orb.o1{width:520px;height:520px;background:#0891b2;top:-160px;left:-120px}
+.orb.o2{width:480px;height:480px;background:#6d28d9;bottom:-180px;right:-120px;animation-delay:-8s}
+.orb.o3{width:320px;height:320px;background:#0e7490;top:45%;left:55%;animation-delay:-14s;opacity:.2}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.08)}66%{transform:translate(-40px,50px) scale(.95)}}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+.container{max-width:1240px;margin:0 auto;padding:0 20px}
 
-    html {
-      scroll-behavior: smooth;
-    }
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(7,11,20,.72);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);min-width:0}
+.brand-logo{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 24px rgba(34,211,238,.35)}
+.brand-logo svg{width:22px;height:22px}
+.brand-text{font-weight:800;font-size:1.08rem;letter-spacing:-.02em;white-space:nowrap}
+.brand-text .sep{color:var(--muted);font-weight:400;margin:0 6px}
+.brand-text .name{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.14);color:#c4b5fd;white-space:nowrap}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;padding:8px 12px;border-radius:10px;transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--glass)}
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--text-dark);
-      background: linear-gradient(180deg, #cde8fb 0%, #eef7fe 18%, #f8fbff 50%, #ebf6fd 82%, #d9effc 100%);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .9rem/1 'Inter',sans-serif;cursor:pointer;
+  border:1px solid var(--border);background:var(--glass-strong);color:var(--text);padding:11px 16px;border-radius:12px;
+  transition:transform .15s,box-shadow .25s,background .2s,border-color .2s;white-space:nowrap;user-select:none}
+.btn:hover{border-color:var(--border-hi);background:rgba(34,211,238,.08)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn-primary{background:var(--grad);border:none;color:#05070d;box-shadow:0 8px 28px -8px rgba(34,211,238,.6)}
+.btn-primary:hover{background:var(--grad);box-shadow:0 10px 34px -6px rgba(139,92,246,.75);transform:translateY(-1px)}
+.btn-sm{padding:8px 12px;font-size:.8rem;border-radius:10px}
+.btn svg{width:16px;height:16px;flex-shrink:0}
 
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      position: relative;
-      background: linear-gradient(180deg, rgba(205,233,251,0.75) 0%, rgba(246,251,255,0.92) 25%, rgba(255,255,255,0.95) 55%, rgba(235,247,255,0.94) 85%, rgba(209,236,252,0.85) 100%);
-      box-shadow: 0 0 60px rgba(10, 48, 88, 0.08);
-      overflow: hidden;
-    }
+/* hero */
+.hero{padding:70px 0 40px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--glass);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:18px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(1rem,2vw,1.15rem);max-width:640px;margin:0 auto 30px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;gap:clamp(20px,5vw,56px);margin-top:46px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.8rem;color:var(--muted)}
 
-    /* Ambient Floating Petals */
-    .petals-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
-    .petal {
-      position: absolute;
-      top: -20px;
-      width: 11px;
-      height: 15px;
-      border-radius: 70% 10% 70% 10%;
-      opacity: 0.55;
-      animation: fallPetal linear infinite;
-    }
-    @keyframes fallPetal {
-      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
-      15% { opacity: 0.6; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(105vh) rotate(360deg) translateX(25px); opacity: 0; }
-    }
+/* sections */
+section{padding:30px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.section-head h2{font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
+.section-head p{color:var(--muted);font-size:.92rem}
 
-    /* HERO COVER */
-    .hero {
-      position: relative;
-      padding: 44px 20px 16px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 28%, #ffffff 0%, #d4ecfc 55%, #b9e0f9 100%);
-      border-bottom: 1px solid rgba(201, 151, 56, 0.25);
-    }
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:24px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);transition:border-color .3s,transform .3s;min-width:0}
+.card:hover{border-color:rgba(255,255,255,.16)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(34,211,238,.35),transparent 40%,transparent 60%,rgba(139,92,246,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card.wide{grid-column:1/-1}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.icon-box{width:42px;height:42px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--cyan)}
+.icon-box svg{width:21px;height:21px}
+.card-head h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+.card-head p{font-size:.8rem;color:var(--muted)}
+.card-head .right{margin-left:auto}
 
-    .monogram-badge {
-      width: 146px;
-      height: 146px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 62%, #fcf5e6 100%);
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 12px 32px rgba(201, 151, 56, 0.28), inset 0 0 0 5px rgba(201, 151, 56, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      position: relative;
-      animation: gentlePulse 3.2s ease-in-out infinite;
-    }
-    .monogram-badge:active {
-      transform: scale(0.95);
-    }
-    @keyframes gentlePulse {
-      0%, 100% { box-shadow: 0 12px 32px rgba(201, 151, 56, 0.28), inset 0 0 0 5px rgba(201, 151, 56, 0.16); }
-      50% { box-shadow: 0 16px 40px rgba(201, 151, 56, 0.45), inset 0 0 0 6px rgba(201, 151, 56, 0.28); }
-    }
+/* forms */
+label.lbl{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em}
+input[type=text],input[type=email],input[type=password],textarea,select{
+  width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px 14px;
+  font:500 .92rem 'Inter',sans-serif;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--border-hi);box-shadow:0 0 0 4px rgba(34,211,238,.1)}
+textarea{resize:vertical;min-height:110px;font-family:var(--mono);font-size:.84rem;line-height:1.6}
+.input-wrap{position:relative}
+.input-wrap input{padding-right:48px}
+.input-icon-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;padding:8px;border-radius:8px;display:grid;place-items:center}
+.input-icon-btn:hover{color:var(--text);background:var(--glass)}
+.input-icon-btn svg{width:18px;height:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:14px}.mt2{margin-top:20px}
+.muted{color:var(--muted)}
+.small{font-size:.8rem}
 
-    .trishul-mini {
-      width: 22px;
-      height: 22px;
-      fill: var(--gold);
-      margin-bottom: 4px;
-    }
-    .monogram-letters {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--text-dark);
-      letter-spacing: 2px;
-      line-height: 1;
-    }
-    .monogram-letters span {
-      color: var(--gold);
-      font-style: italic;
-      font-size: 26px;
-    }
-    .tap-open-label {
-      margin-top: 8px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
-      color: var(--gold-dark);
-      text-transform: uppercase;
-    }
+/* IP intel */
+.ip-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(139,92,246,.09));border:1px solid var(--border);margin-bottom:16px}
+.ip-addr{font-family:var(--mono);font-size:clamp(1.15rem,3vw,1.7rem);font-weight:500;word-break:break-all}
+.info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.info{padding:14px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--border);min-width:0}
+.info small{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.info b{display:block;font-weight:600;font-size:.92rem;overflow-wrap:anywhere}
+.skeleton{display:inline-block;height:1em;width:70%;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px}
+.status.ok{color:#86efac;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3)}
+.status.warn{color:#fcd34d;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3)}
+.status.err{color:#fca5a5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3)}
 
-    .shivling-wrap {
-      max-width: 390px;
-      margin: 0 auto -6px;
-      position: relative;
-    }
-    .shivling-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 12px 24px rgba(15, 55, 95, 0.14));
-    }
+/* password */
+.meter{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:14px}
+.meter-fill{height:100%;width:0;border-radius:inherit;transition:width .45s cubic-bezier(.4,0,.2,1),background .45s}
+.pw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.pw-stats .info{padding:11px 12px}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:14px;font-size:.84rem}
+.checks li{display:flex;align-items:center;gap:8px;color:var(--muted);transition:color .25s}
+.checks li::before{content:"";width:16px;height:16px;flex-shrink:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);transition:.25s}
+.checks li.pass{color:var(--text)}
+.checks li.pass::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23051' stroke-width='4'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--green)}
+.divider{height:1px;background:var(--border);margin:20px 0}
+.gen-out{display:flex;gap:8px;align-items:stretch}
+.gen-out input{font-family:var(--mono);font-size:.9rem}
+.range-row{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:rgba(255,255,255,.1);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--grad);cursor:pointer;box-shadow:0 0 12px rgba(34,211,238,.6);border:none}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cyan);cursor:pointer;border:none}
+.len-val{font-family:var(--mono);font-weight:600;min-width:34px;text-align:right;color:var(--cyan)}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.86rem;cursor:pointer;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:rgba(0,0,0,.2);transition:.2s;user-select:none}
+.toggle:hover{border-color:rgba(255,255,255,.2)}
+.toggle input{accent-color:var(--cyan);width:16px;height:16px;cursor:pointer}
 
-    /* COMMON SECTION HEADERS */
-    .section {
-      padding: 46px 20px;
-      position: relative;
-    }
-    .section-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(18, 72, 122, 0.14);
-      box-shadow: 0 6px 16px rgba(18, 72, 122, 0.06);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--royal-blue);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 700;
-      color: #0e1d2f;
-      line-height: 1.15;
-    }
-    .section-sub {
-      margin-top: 8px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      max-width: 330px;
-      margin-inline: auto;
-    }
+/* tabs */
+.tabs{display:inline-flex;padding:4px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.tab{background:none;border:none;color:var(--muted);font:600 .84rem 'Inter',sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer;transition:.2s}
+.tab.active{background:var(--glass-strong);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+.tab-panel{display:none;animation:fadeIn .35s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hash-out{font-family:var(--mono);font-size:.82rem;padding:14px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--border);word-break:break-all;min-height:50px;color:#a5f3fc}
+.out-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 7px}
 
-    /* DIVINE UNION (GROOM & BRIDE) */
-    .person-card {
-      background: var(--card-bg);
-      border-radius: 26px;
-      padding: 24px 20px 26px;
-      text-align: center;
-      border: 1.5px solid rgba(201, 151, 56, 0.35);
-      box-shadow: var(--shadow-soft);
-      position: relative;
-    }
-    .arch-frame {
-      width: 210px;
-      height: 240px;
-      margin: 0 auto 18px;
-      border-radius: 110px 110px 18px 18px;
-      border: 3px solid var(--gold);
-      background: linear-gradient(180deg, #fdf7eb 0%, #f3e4c3 100%);
-      padding: 6px;
-      box-shadow: 0 10px 26px rgba(201, 151, 56, 0.2);
-      overflow: hidden;
-    }
-    .arch-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 102px 102px 13px 13px;
-      background: radial-gradient(circle at 50% 30%, #fffdf8 0%, #f6e7c8 70%, #ebd19e 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .role-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #134e84, #0b355c);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      padding: 6px 18px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .person-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
-      font-weight: 700;
-      color: #0e1d2f;
-      margin-bottom: 12px;
-    }
-    .parents-box {
-      background: #f7fbff;
-      border: 1px solid rgba(18, 72, 122, 0.14);
-      border-radius: 16px;
-      padding: 13px 14px;
-      font-size: 13.5px;
-      color: #24384d;
-      line-height: 1.55;
-    }
-    .parents-box strong {
-      color: var(--royal-blue);
-      font-weight: 600;
-    }
+/* json */
+.json-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.code-box{position:relative;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--border);overflow:hidden}
+.code-box textarea{border:none;border-radius:0;background:transparent;min-height:300px;white-space:pre;overflow:auto}
+.code-box textarea:focus{box-shadow:none}
+.json-out{font-family:var(--mono);font-size:.82rem;line-height:1.6;padding:12px 14px;min-height:300px;max-height:460px;overflow:auto;white-space:pre;margin:0}
+.code-box.error{border-color:rgba(239,68,68,.6);box-shadow:0 0 0 4px rgba(239,68,68,.08)}
+.j-key{color:#7dd3fc}.j-str{color:#86efac}.j-num{color:#fca5a5}.j-bool{color:#c4b5fd}.j-null{color:#94a3b8}
+.err-line{display:block;background:rgba(239,68,68,.18);border-left:3px solid var(--red);margin:0 -14px;padding:0 11px}
+.err-box{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.85rem;display:none}
+.err-box.show{display:block;animation:fadeIn .3s}
+.err-box.bad{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);color:#fecaca}
+.err-box.good{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);color:#bbf7d0}
 
-    .ampersand-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 22px 0;
-    }
-    .ampersand-line {
-      height: 1px;
-      width: 68px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .ampersand-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--gold-dark);
-      box-shadow: 0 6px 16px rgba(201, 151, 56, 0.18);
-    }
+/* about */
+.about{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.avatar{width:130px;height:130px;border-radius:28px;background:var(--grad);display:grid;place-items:center;font-size:2.8rem;font-weight:800;color:#05070d;
+  box-shadow:0 0 50px -6px rgba(34,211,238,.55);position:relative}
+.avatar::after{content:"";position:absolute;inset:-6px;border-radius:32px;border:1px dashed rgba(34,211,238,.4);animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h3{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.role{color:var(--cyan);font-weight:600;font-size:.92rem;margin:2px 0 12px}
+.about p.bio{color:var(--muted);max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font-size:.76rem;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--border);color:#cbd5e1}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.social{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--text);background:var(--glass-strong);border:1px solid var(--border);transition:.25s;text-decoration:none}
+.social svg{width:20px;height:20px}
+.social:hover{transform:translateY(-3px);border-color:var(--border-hi);color:var(--cyan);box-shadow:0 10px 24px -10px rgba(34,211,238,.6)}
 
-    /* BLESSING QUOTE CARD */
-    .quote-card {
-      margin-top: 24px;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 22px;
-      padding: 24px 20px;
-      text-align: center;
-      border: 1px solid rgba(18, 72, 122, 0.12);
-      box-shadow: var(--shadow-soft);
-    }
-    .quote-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 18.5px;
-      color: #25384c;
-      line-height: 1.55;
-    }
-    .quote-author {
-      margin-top: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--royal-blue);
-      text-transform: uppercase;
-    }
+/* modal */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(3,5,10,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal-bg.open{opacity:1;visibility:visible}
+.modal{width:100%;max-width:480px;max-height:calc(100vh - 40px);overflow:auto;background:linear-gradient(160deg,rgba(18,26,46,.97),rgba(10,14,26,.97));border:1px solid var(--border);
+  border-radius:22px;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);transform:translateY(20px) scale(.96);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.modal-bg.open .modal{transform:none}
+.modal-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:20px}
+.modal-head h3{font-size:1.3rem;font-weight:800}
+.close-x{background:var(--glass-strong);border:1px solid var(--border);color:var(--muted);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.close-x:hover{color:var(--text)}
+.field{margin-bottom:14px}
+.field textarea{font-family:'Inter',sans-serif;font-size:.92rem}
+.field-err{color:#fca5a5;font-size:.76rem;margin-top:5px;min-height:1em}
+.success{text-align:center;padding:10px 0;display:none}
+.success.show{display:block;animation:fadeIn .4s}
+.check-circle{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;background:rgba(34,197,94,.14);border:2px solid var(--green);display:grid;place-items:center}
+.check-circle svg{width:34px;height:34px;color:var(--green);stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 
-    /* INTERACTIVE TRISHUL COUNTDOWN */
-    .trishul-box {
-      background: radial-gradient(circle at 50% 25%, #0e3d6b 0%, #06213c 75%, #041629 100%);
-      border-radius: 26px;
-      padding: 40px 22px;
-      text-align: center;
-      color: #ffffff;
-      border: 2px solid rgba(201, 151, 56, 0.55);
-      box-shadow: 0 22px 46px rgba(6, 33, 60, 0.28);
-      cursor: pointer;
-      transition: transform 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .trishul-box:active {
-      transform: scale(0.98);
-    }
-    .trishul-medallion {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,151,56,0.22) 0%, rgba(201,151,56,0.06) 100%);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: 0 0 30px rgba(201, 151, 56, 0.35);
-    }
-    .tap-tag-pill {
-      position: absolute;
-      top: 6px;
-      right: -10px;
-      background: #e53935;
-      color: #fff;
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.8px;
-      box-shadow: 0 4px 10px rgba(229, 57, 53, 0.45);
-    }
-    .trishul-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 27px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-    .reveal-btn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(231, 198, 119, 0.65);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f6dc9c;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-    }
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);z-index:200;background:rgba(15,23,42,.95);border:1px solid var(--border-hi);
+  color:var(--text);padding:12px 18px;border-radius:12px;font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:10px;
+  box-shadow:0 12px 40px -10px rgba(34,211,238,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0)}
 
-    /* REVEALED COUNTDOWN CARD */
-    .countdown-revealed {
-      display: none;
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 28px 18px;
-      text-align: center;
-      border: 1.5px solid rgba(18, 72, 122, 0.15);
-      box-shadow: var(--shadow-soft);
-      animation: popReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes popReveal {
-      0% { opacity: 0; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    .wedding-date-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 26px;
-      font-weight: 700;
-      color: #0e1d2f;
-      margin-bottom: 18px;
-    }
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .timer-box {
-      background: #f5faff;
-      border: 1px solid rgba(18, 72, 122, 0.14);
-      border-radius: 16px;
-      padding: 14px 6px;
-    }
-    .timer-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--royal-blue);
-      line-height: 1;
-    }
-    .timer-lbl {
-      margin-top: 6px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
+footer{border-top:1px solid var(--border);margin-top:40px;padding:28px 0;text-align:center;color:var(--muted);font-size:.86rem}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
 
-    /* WEDDING EVENTS CARDS */
-    .events-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-    .event-card {
-      border-radius: 26px;
-      padding: 24px 20px;
-      position: relative;
-      overflow: hidden;
-      border: 1.5px solid rgba(201, 151, 56, 0.32);
-      box-shadow: var(--shadow-soft);
-    }
-    .event-haldi {
-      background: linear-gradient(160deg, #fffdf4 0%, #fef3c7 55%, #fde68a 100%);
-    }
-    .event-mehendi {
-      background: linear-gradient(160deg, #f4fbf6 0%, #dcfce7 55%, #bbf7d0 100%);
-    }
-    .event-sangeet {
-      background: linear-gradient(160deg, #f3f7ff 0%, #dbeafe 55%, #bfdbfe 100%);
-    }
-    .event-baraat {
-      background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 55%, #fed7aa 100%);
-    }
-    .event-shadi {
-      background: linear-gradient(160deg, #fdf4f6 0%, #fce7f3 50%, #e0f2fe 100%);
-      border: 2px solid var(--gold);
-    }
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-    .event-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .event-num {
-      background: var(--royal-blue);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-    .event-icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(201, 151, 56, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-    }
-    .event-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 31px;
-      font-weight: 700;
-      color: #0e1d2f;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .event-detail-pill {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(18, 72, 122, 0.12);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #16283c;
-      text-align: center;
-    }
-    .venue-detail-box {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(18, 72, 122, 0.12);
-      border-radius: 16px;
-      padding: 12px 14px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .venue-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0e1d2f;
-    }
-    .venue-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .map-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #165996 0%, #0d3b66 100%);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      box-shadow: 0 8px 20px rgba(13, 59, 102, 0.24);
-      transition: transform 0.2s ease;
-    }
-    .map-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* RSVP FORM CARD */
-    .rsvp-card {
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 26px 20px;
-      border: 1.5px solid rgba(18, 72, 122, 0.15);
-      box-shadow: var(--shadow-soft);
-    }
-    .form-group {
-      margin-bottom: 15px;
-    }
-    .form-label {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      color: var(--royal-blue);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .form-input, .form-select {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 13px;
-      border: 1.5px solid #dce7f2;
-      background: #f9fcff;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text-dark);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .form-input:focus, .form-select:focus {
-      border-color: var(--royal-blue);
-      background: #ffffff;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 10px;
-    }
-    .whatsapp-submit {
-      width: 100%;
-      margin-top: 6px;
-      padding: 15px 18px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #138a53 0%, #0c693e 100%);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      box-shadow: 0 10px 24px rgba(12, 105, 62, 0.28);
-    }
-    .whatsapp-submit:active {
-      transform: scale(0.98);
-    }
-
-    .contact-strip {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: #f2f8fe;
-      border: 1px dashed rgba(18, 72, 122, 0.25);
-      text-align: center;
-      font-size: 13px;
-      color: #1f354b;
-    }
-    .contact-strip a {
-      color: var(--royal-blue);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* FOOTER */
-    .footer {
-      text-align: center;
-      padding: 36px 20px 0;
-      background: linear-gradient(180deg, rgba(235,247,255,0) 0%, #cbe7fa 100%);
-    }
-    .thank-you-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 38px;
-      font-weight: 700;
-      color: #0e1d2f;
-      margin: 6px 0 10px;
-    }
-    .thank-you-msg {
-      font-size: 13.5px;
-      color: #364d63;
-      max-width: 320px;
-      margin: 0 auto 14px;
-    }
-    .couple-sign {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--royal-blue);
-      margin-bottom: 18px;
-    }
-    .shiv-parvati-banner {
-      max-width: 380px;
-      margin: 0 auto;
-      display: block;
-    }
-
-    /* FLOATING MUSIC BUTTON */
-    .music-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 20px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      background: linear-gradient(135deg, #d7a647, #b38022);
-      color: #ffffff;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 25px rgba(179, 128, 34, 0.42);
-      cursor: pointer;
-      z-index: 99;
-    }
-    .music-fab.playing {
-      animation: spinSlow 6s linear infinite;
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* CONFETTI CANVAS */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-    }
-  </style>
+/* responsive */
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links{display:none}
+}
+@media (max-width:720px){
+  .json-wrap{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .chips,.socials{justify-content:center}
+  .hero{padding:48px 0 28px}
+}
+@media (max-width:560px){
+  .brand-text .sep,.brand-text .name{display:none}
+  .badge{display:none}
+  .nav-right .btn-primary .lbl-long{display:none}
+  .card{padding:18px}
+  .pw-stats{grid-template-columns:1fr 1fr}
+  .checks,.toggles{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .gen-out{flex-wrap:wrap}
+  .gen-out input{flex:1 1 100%}
+  .gen-out .btn{flex:1}
+}
+@media (min-width:561px){.nav-right .btn-primary .lbl-short{display:none}}
+@media (max-width:380px){.info-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<div class="bg-orbs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid-overlay" aria-hidden="true"></div>
 
-<canvas id="confettiCanvas"></canvas>
-<div class="petals-layer" id="petalsLayer"></div>
-
-<div class="container">
-
-  <!-- HERO COVER SECTION -->
-  <header class="hero">
-    <div class="monogram-badge" onclick="openInvitation()" title="Tap to Open">
-      <svg class="trishul-mini" viewBox="0 0 64 64">
-        <path d="M32 4c-2 4-4 8-4 13v21h-7c-3 0-5-2-5-6V18c0-3-2-6-4-8-1 3-2 6-2 10v13c0 7 5 11 11 11h7v16h8V44h7c6 0 11-4 11-11V20c0-4-1-7-2-10-2 2-4 5-4 8v14c0 4-2 6-5 6h-7V17c0-5-2-9-4-13z"/>
-      </svg>
-      <div class="monogram-letters">G <span>&amp;</span> S</div>
-      <div class="tap-open-label">Tap to Open</div>
-    </div>
-
-    <!-- Custom Divine Shivling SVG Artwork -->
-    <div class="shivling-wrap">
-      <svg class="shivling-svg" viewBox="0 0 420 310" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="lingamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#191926"/>
-            <stop offset="35%" stop-color="#2e3148"/>
-            <stop offset="70%" stop-color="#1d1e2e"/>
-            <stop offset="100%" stop-color="#11111a"/>
-          </linearGradient>
-          <linearGradient id="baseGold" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#9e7636"/>
-            <stop offset="50%" stop-color="#e5c171"/>
-            <stop offset="100%" stop-color="#8c6528"/>
-          </linearGradient>
-          <linearGradient id="baseStone" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#5d6375"/>
-            <stop offset="50%" stop-color="#8b92a8"/>
-            <stop offset="100%" stop-color="#4c5161"/>
-          </linearGradient>
-        </defs>
-
-        <!-- Soft Divine Halo -->
-        <circle cx="210" cy="145" r="118" fill="rgba(255,255,255,0.45)" />
-
-        <!-- Top Flowers on Shivling -->
-        <g transform="translate(160, 44)">
-          <ellipse cx="14" cy="24" rx="14" ry="7" fill="#3a8f4c" transform="rotate(-25 14 24)"/>
-          <ellipse cx="82" cy="22" rx="14" ry="7" fill="#2f7a3f" transform="rotate(25 82 22)"/>
-          <circle cx="32" cy="18" r="13" fill="#f27d72"/>
-          <circle cx="32" cy="18" r="5" fill="#ffd166"/>
-          <circle cx="52" cy="13" r="14" fill="#ff968a"/>
-          <circle cx="52" cy="13" r="5" fill="#ffe082"/>
-          <circle cx="70" cy="20" r="12" fill="#e85d75"/>
-          <circle cx="70" cy="20" r="4" fill="#ffd166"/>
-        </g>
-
-        <!-- Sacred Shivling Pillar -->
-        <path d="M150 212 L150 112 C150 72, 270 72, 270 112 L270 212 Z" fill="url(#lingamGrad)" stroke="#12131d" stroke-width="2"/>
-        <!-- Subtle Highlight -->
-        <path d="M174 102 C180 86, 200 84, 204 84" stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-linecap="round" fill="none"/>
-
-        <!-- Tripundra (3 White Tilak Lines) -->
-        <rect x="176" y="128" width="68" height="6.5" rx="3.2" fill="#ffffff"/>
-        <rect x="173" y="140" width="74" height="6.5" rx="3.2" fill="#ffffff"/>
-        <rect x="176" y="152" width="68" height="6.5" rx="3.2" fill="#ffffff"/>
-        <!-- Red Kumkum Tilak -->
-        <path d="M210 124 C215 135, 216 152, 210 161 C204 152, 205 135, 210 124 Z" fill="#d92b2b"/>
-        <circle cx="210" cy="144" r="3" fill="#ff6b6b"/>
-
-        <!-- Yonipatta / Jaladhari Base -->
-        <ellipse cx="210" cy="216" rx="158" ry="26" fill="url(#baseStone)" stroke="#383c4a" stroke-width="2"/>
-        <ellipse cx="210" cy="212" rx="146" ry="20" fill="#b7becf"/>
-        <ellipse cx="210" cy="212" rx="115" ry="14" fill="#70778c"/>
-
-        <!-- Lower Pedestal Tiers -->
-        <path d="M74 224 Q210 250 346 224 L334 244 Q210 268 86 244 Z" fill="url(#baseGold)" stroke="#6e4e1c" stroke-width="1.5"/>
-        <path d="M92 246 Q210 268 328 246 L318 268 Q210 288 102 268 Z" fill="url(#baseStone)" stroke="#383c4a" stroke-width="1.5"/>
-        <path d="M68 270 Q210 296 352 270 L362 292 Q210 315 58 292 Z" fill="url(#baseGold)" stroke="#6e4e1c" stroke-width="1.5"/>
-
-        <!-- Lotus & Marigold Garlands on Base -->
-        <g transform="translate(238, 186)">
-          <ellipse cx="14" cy="28" rx="16" ry="7" fill="#3a8f4c" transform="rotate(-18 14 28)"/>
-          <ellipse cx="78" cy="26" rx="16" ry="7" fill="#2d753c" transform="rotate(20 78 26)"/>
-          <!-- Pink Lotus 1 -->
-          <path d="M32 28 C22 14, 30 4, 38 14 C44 2, 54 12, 46 28 Z" fill="#e63973"/>
-          <path d="M24 28 C16 20, 22 12, 32 22 Z" fill="#ff759f"/>
-          <!-- Pink Lotus 2 -->
-          <path d="M58 26 C50 12, 58 2, 66 12 C72 2, 80 12, 72 26 Z" fill="#d92662"/>
-        </g>
-
-        <!-- Small Yellow Marigold Blossoms -->
-        <circle cx="118" cy="256" r="8" fill="#ffb703"/>
-        <circle cx="154" cy="264" r="9" fill="#fb8500"/>
-        <circle cx="272" cy="262" r="8.5" fill="#ffb703"/>
-        <circle cx="308" cy="253" r="7.5" fill="#fb8500"/>
-      </svg>
-    </div>
-  </header>
-
-  <!-- THE DIVINE UNION -->
-  <section class="section" id="unionSection">
-    <div class="section-header">
-      <div class="pill-tag">🔱 Sacred Celebration</div>
-      <h1 class="section-title">The Divine Union</h1>
-    </div>
-
-    <!-- Groom Card -->
-    <div class="person-card">
-      <div class="arch-frame">
-        <div class="arch-inner">
-          <!-- Royal Groom Illustration -->
-          <svg viewBox="0 0 200 230" width="100%" height="100%">
-            <circle cx="100" cy="85" r="65" fill="rgba(201,151,56,0.16)"/>
-            <!-- Sherwani -->
-            <path d="M38 230 C42 168, 70 152, 100 152 C130 152, 158 168, 162 230 Z" fill="#f7e7c4" stroke="#c99738" stroke-width="2"/>
-            <path d="M100 152 L100 230" stroke="#c99738" stroke-width="2"/>
-            <!-- Royal Necklace -->
-            <path d="M74 156 Q100 192 126 156" fill="none" stroke="#b88428" stroke-width="3.5" stroke-dasharray="3 2"/>
-            <path d="M68 162 Q100 208 132 162" fill="none" stroke="#1b7a56" stroke-width="3"/>
-            <!-- Face & Neck -->
-            <rect x="88" y="128" width="24" height="26" rx="10" fill="#e8b48a"/>
-            <ellipse cx="100" cy="102" rx="27" ry="33" fill="#f0be96"/>
-            <!-- Tilak -->
-            <path d="M100 80 L100 90" stroke="#d92b2b" stroke-width="3" stroke-linecap="round"/>
-            <!-- Eyes, Brows & Smile -->
-            <path d="M84 96 Q89 93 94 96" stroke="#3b2618" stroke-width="2" fill="none"/>
-            <path d="M106 96 Q111 93 116 96" stroke="#3b2618" stroke-width="2" fill="none"/>
-            <circle cx="89" cy="100" r="2.2" fill="#2b1b10"/>
-            <circle cx="111" cy="100" r="2.2" fill="#2b1b10"/>
-            <path d="M90 116 Q100 122 110 116" stroke="#5c3324" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <!-- Royal Turban / Pagdi -->
-            <path d="M68 92 C66 56, 134 56, 132 92 C120 82, 80 82, 68 92 Z" fill="#e3be73" stroke="#9e701e" stroke-width="2"/>
-            <path d="M72 82 Q100 66 128 82" stroke="#b58326" stroke-width="3" fill="none"/>
-            <ellipse cx="100" cy="64" rx="10" ry="14" fill="#d92b2b" stroke="#f7d588" stroke-width="2"/>
-          </svg>
-        </div>
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="SecuDev Pro home">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#05070d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>
       </div>
-      <div class="role-badge">The Groom</div>
-      <h2 class="person-name">Gitesh Mishra</h2>
-      <div class="parents-box">
-        Son of <strong>Mr. Bhupendra Mishra</strong><br>&amp; <strong>Mrs. Munni Mishra</strong>
-      </div>
+      <span class="brand-text">SecuDev Pro<span class="sep">|</span><span class="name">Sahil Pathak</span></span>
+      <span class="badge">Enterprise v2.4</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#network">Network</a><a href="#password">Password</a><a href="#crypto">Crypto</a><a href="#json">JSON</a><a href="#about">About</a>
+      </nav>
+      <button class="btn btn-primary" data-open-modal type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span class="lbl-long">Contact / Buy License</span><span class="lbl-short">Contact</span>
+      </button>
     </div>
+  </div>
+</header>
 
-    <div class="ampersand-divider">
-      <div class="ampersand-line"></div>
-      <div class="ampersand-circle">&amp;</div>
-      <div class="ampersand-line"></div>
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="pill reveal"><span class="dot"></span> All systems operational · 100% client-side</div>
+    <h1 class="reveal">Security & Developer Tools,<br><span>Engineered for Professionals.</span></h1>
+    <p class="reveal">Network intelligence, password auditing, cryptographic hashing and JSON tooling — fast, private, and running entirely in your browser. No sign-up. No API keys.</p>
+    <div class="hero-cta reveal">
+      <a href="#network" class="btn btn-primary">Launch Toolkit
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <button class="btn" data-open-modal type="button">Get Enterprise License</button>
     </div>
-
-    <!-- Bride Card -->
-    <div class="person-card">
-      <div class="arch-frame">
-        <div class="arch-inner">
-          <!-- Royal Bride Illustration -->
-          <svg viewBox="0 0 200 230" width="100%" height="100%">
-            <circle cx="100" cy="85" r="65" fill="rgba(201,151,56,0.16)"/>
-            <!-- Bridal Dupatta -->
-            <path d="M54 95 C46 140, 40 190, 36 230 L164 230 C160 190, 154 140, 146 95 Z" fill="#e9c478" opacity="0.88"/>
-            <!-- Bridal Lehenga Blouse -->
-            <path d="M46 230 C52 172, 74 156, 100 156 C126 156, 148 172, 154 230 Z" fill="#d99b38" stroke="#9e6d18" stroke-width="2"/>
-            <!-- Bridal Jewellery -->
-            <path d="M78 152 Q100 176 122 152" fill="none" stroke="#fff3d1" stroke-width="3.5"/>
-            <path d="M70 160 Q100 196 130 160" fill="none" stroke="#b81d48" stroke-width="3"/>
-            <!-- Face & Neck -->
-            <rect x="90" y="128" width="20" height="24" rx="9" fill="#f2c49e"/>
-            <ellipse cx="100" cy="102" rx="25" ry="31" fill="#f7cca8"/>
-            <!-- Hair & Maang Tikka -->
-            <path d="M74 100 C74 68, 126 68, 126 100 C118 82, 82 82, 74 100 Z" fill="#231712"/>
-            <circle cx="100" cy="84" r="3.5" fill="#d92b2b" stroke="#ffd166" stroke-width="1.5"/>
-            <circle cx="100" cy="93" r="2.2" fill="#d92b2b"/>
-            <!-- Eyes & Smile -->
-            <circle cx="90" cy="101" r="2.1" fill="#2b1b10"/>
-            <circle cx="110" cy="101" r="2.1" fill="#2b1b10"/>
-            <path d="M93 115 Q100 120 107 115" stroke="#b83b4b" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <!-- Bridal Flower Bouquet -->
-            <circle cx="100" cy="196" r="22" fill="#fff7e6" stroke="#c99738" stroke-width="2"/>
-            <circle cx="93" cy="192" r="6" fill="#f27d72"/>
-            <circle cx="107" cy="192" r="6" fill="#ff9e94"/>
-            <circle cx="100" cy="202" r="6" fill="#ffd166"/>
-          </svg>
-        </div>
-      </div>
-      <div class="role-badge">The Bride</div>
-      <h2 class="person-name">Sujata Pandey</h2>
-      <div class="parents-box">
-        Daughter of <strong>Mr. Pramod S Pandey</strong><br>&amp; <strong>Mrs. Suhagmati P Pandey</strong>
-      </div>
+    <div class="stats reveal">
+      <div class="stat"><b>4</b><span>Pro Tools</span></div>
+      <div class="stat"><b>0</b><span>Data Stored</span></div>
+      <div class="stat"><b>256-bit</b><span>Web Crypto</span></div>
+      <div class="stat"><b>&lt;50ms</b><span>Processing</span></div>
     </div>
+  </div>
+</section>
 
-    <!-- Blessing Quote -->
-    <div class="quote-card">
-      <p class="quote-text">
-        "As Shiva and Shakti unite, two souls merge into one divine path. With sacred grace and devotion, we humbly seek your warm presence and blessings on our wedding day."
-      </p>
-      <div class="quote-author">— Gitesh &amp; Sujata —</div>
-    </div>
-  </section>
+<!-- ============ TOOLS ============ -->
+<section>
+  <div class="container">
+    <div class="grid">
 
-  <!-- INTERACTIVE COUNTDOWN SECTION -->
-  <section class="section">
-    <div class="section-header">
-      <div class="pill-tag">✨ Auspicious Muhurat</div>
-      <h2 class="section-title">Counting Down the Days</h2>
-      <p class="section-sub">Under the auspicious alignment of the heavens, we eagerly await our sacred union.</p>
-    </div>
-
-    <!-- Tap to Reveal Trishul Card -->
-    <div class="trishul-box" id="trishulCard" onclick="revealCountdown()">
-      <div class="trishul-medallion">
-        <span class="tap-tag-pill">TAP!</span>
-        <svg width="44" height="44" viewBox="0 0 64 64" fill="#e5b85c">
-          <path d="M32 4c-2 4-4 8-4 13v21h-7c-3 0-5-2-5-6V18c0-3-2-6-4-8-1 3-2 6-2 10v13c0 7 5 11 11 11h7v16h8V44h7c6 0 11-4 11-11V20c0-4-1-7-2-10-2 2-4 5-4 8v14c0 4-2 6-5 6h-7V17c0-5-2-9-4-13z"/>
-        </svg>
-      </div>
-      <div class="trishul-title">Touch The Divine Trishul</div>
-      <div class="reveal-btn-pill">✨ TAP TO REVEAL</div>
-    </div>
-
-    <!-- Revealed Live Countdown -->
-    <div class="countdown-revealed" id="countdownCard">
-      <div class="wedding-date-heading">Wednesday, 27 January 2027</div>
-      <div class="timer-grid">
-        <div class="timer-box">
-          <div class="timer-num" id="days">00</div>
-          <div class="timer-lbl">Days</div>
+      <!-- NETWORK -->
+      <div class="card wide reveal" id="network">
+        <div class="card-head">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><h3>Live Network & IP Intelligence</h3><p>Your public connection fingerprint, resolved in real time</p></div>
+          <div class="right"><span id="ipStatus" class="status warn">● Scanning</span></div>
         </div>
-        <div class="timer-box">
-          <div class="timer-num" id="hours">00</div>
-          <div class="timer-lbl">Hours</div>
-        </div>
-        <div class="timer-box">
-          <div class="timer-num" id="mins">00</div>
-          <div class="timer-lbl">Mins</div>
-        </div>
-        <div class="timer-box">
-          <div class="timer-num" id="secs">00</div>
-          <div class="timer-lbl">Secs</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEDDING EVENTS -->
-  <section class="section">
-    <div class="section-header">
-      <div class="pill-tag">🪔 The Celebration</div>
-      <h2 class="section-title">Wedding Events</h2>
-    </div>
-
-    <div class="events-stack">
-
-      <!-- Event 1: Haldi -->
-      <div class="event-card event-haldi">
-        <div class="event-top-row">
-          <span class="event-num">Event 01</span>
-          <span class="event-icon-circle">🌼</span>
-        </div>
-        <h3 class="event-name">Haldi Ceremony</h3>
-        <div class="event-detail-pill">📅 Monday, 25 January 2027</div>
-        <div class="event-detail-pill">🌅 Morning (Subah)</div>
-        <div class="venue-detail-box">
-          <div class="venue-title">Near Bagaha Plant, Bhore Road</div>
-          <div class="venue-sub">Bagaha Bazar, Gopalganj, Bihar</div>
-        </div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" rel="noopener">
-          📍 View Location Map
-        </a>
-      </div>
-
-      <!-- Event 2: Mehendi -->
-      <div class="event-card event-mehendi">
-        <div class="event-top-row">
-          <span class="event-num">Event 02</span>
-          <span class="event-icon-circle">🌿</span>
-        </div>
-        <h3 class="event-name">Mehendi Ceremony</h3>
-        <div class="event-detail-pill">📅 Monday, 25 January 2027</div>
-        <div class="event-detail-pill">☀️ Afternoon (Dopahar)</div>
-        <div class="venue-detail-box">
-          <div class="venue-title">Near Bagaha Plant, Bhore Road</div>
-          <div class="venue-sub">Bagaha Bazar, Gopalganj, Bihar</div>
-        </div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" rel="noopener">
-          📍 View Location Map
-        </a>
-      </div>
-
-      <!-- Event 3: Sangeet -->
-      <div class="event-card event-sangeet">
-        <div class="event-top-row">
-          <span class="event-num">Event 03</span>
-          <span class="event-icon-circle">🎶</span>
-        </div>
-        <h3 class="event-name">Sangeet Night</h3>
-        <div class="event-detail-pill">📅 Monday, 25 January 2027</div>
-        <div class="event-detail-pill">🌙 Night (Raat)</div>
-        <div class="venue-detail-box">
-          <div class="venue-title">Near Bagaha Plant, Bhore Road</div>
-          <div class="venue-sub">Bagaha Bazar, Gopalganj, Bihar</div>
-        </div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" rel="noopener">
-          📍 View Location Map
-        </a>
-      </div>
-
-      <!-- Event 4: Baraat -->
-      <div class="event-card event-baraat">
-        <div class="event-top-row">
-          <span class="event-num">Event 04</span>
-          <span class="event-icon-circle">🐎</span>
-        </div>
-        <h3 class="event-name">Swagat &amp; Baraat</h3>
-        <div class="event-detail-pill">📅 Wednesday, 27 January 2027</div>
-        <div class="event-detail-pill">🎺 Evening Onwards</div>
-        <div class="venue-detail-box">
-          <div class="venue-title">Near Bagaha Plant, Bhore Road</div>
-          <div class="venue-sub">Bagaha Bazar, Gopalganj, Bihar</div>
-        </div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" rel="noopener">
-          📍 View Location Map
-        </a>
-      </div>
-
-      <!-- Event 5: Shadi (Phere) -->
-      <div class="event-card event-shadi">
-        <div class="event-top-row">
-          <span class="event-num">Event 05 • Main Ceremony</span>
-          <span class="event-icon-circle">🔱</span>
-        </div>
-        <h3 class="event-name">Shubh Vivah (Phere)</h3>
-        <div class="event-detail-pill">📅 Wednesday, 27 January 2027</div>
-        <div class="event-detail-pill">🪔 04:00 AM (Subah 4:00 Baje)</div>
-        <div class="venue-detail-box">
-          <div class="venue-title">Near Bagaha Plant, Bhore Road</div>
-          <div class="venue-sub">Bagaha Bazar, Gopalganj, Bihar</div>
-        </div>
-        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Bagaha+Bazar+Bhore+Road+Gopalganj+Bihar" target="_blank" rel="noopener">
-          📍 View Location Map
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- GUEST RSVP -->
-  <section class="section">
-    <div class="section-header">
-      <div class="pill-tag">💌 Your Presence</div>
-      <h2 class="section-title">Guest RSVP</h2>
-      <p class="section-sub">Kindly confirm your presence to bless the couple</p>
-    </div>
-
-    <div class="rsvp-card">
-      <form onsubmit="sendRSVP(event)">
-        <div class="form-group">
-          <label class="form-label" for="guestName">Guest Name</label>
-          <input class="form-input" type="text" id="guestName" placeholder="Enter your full name" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="guestPhone">Contact Number</label>
-          <input class="form-input" type="tel" id="guestPhone" placeholder="Enter mobile number" required />
-        </div>
-
-        <div class="form-group form-row">
+        <div class="ip-hero">
           <div>
-            <label class="form-label" for="attendance">Attendance</label>
-            <select class="form-select" id="attendance">
-              <option value="Joyfully Attending">Joyfully Attending</option>
-              <option value="Sending Warm Blessings">Sending Blessings</option>
-            </select>
+            <div class="muted small">Public IP Address</div>
+            <div class="ip-addr" id="ipAddr"><span class="skeleton" style="width:220px"></span></div>
           </div>
-          <div>
-            <label class="form-label" for="guestCount">Guests</label>
-            <select class="form-select" id="guestCount">
-              <option value="1">1</option>
-              <option value="2" selected>2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5+">5+</option>
-            </select>
+          <div class="row">
+            <button class="btn btn-sm" type="button" id="copyIp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy IP</button>
+            <button class="btn btn-sm" type="button" id="refreshIp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button>
           </div>
         </div>
+        <div class="info-grid" id="ipGrid"></div>
+      </div>
 
-        <button type="submit" class="whatsapp-submit">
-          💬 Send to WhatsApp
-        </button>
-      </form>
+      <!-- PASSWORD -->
+      <div class="card reveal" id="password">
+        <div class="card-head">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div><h3>Enterprise Password Auditor</h3><p>Entropy analysis & offline crack-time estimate</p></div>
+        </div>
+        <label class="lbl" for="pwInput">Password to audit</label>
+        <div class="input-wrap">
+          <input type="password" id="pwInput" placeholder="Type a password…" autocomplete="off" spellcheck="false">
+          <button class="input-icon-btn" type="button" id="pwToggle" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="meter"><div class="meter-fill" id="pwMeter"></div></div>
+        <div class="pw-stats">
+          <div class="info"><small>Strength</small><b id="pwLabel">—</b></div>
+          <div class="info"><small>Entropy</small><b id="pwEntropy">0 bits</b></div>
+          <div class="info"><small>Crack time</small><b id="pwCrack">—</b></div>
+        </div>
+        <ul class="checks" id="pwChecks">
+          <li data-c="len">12+ characters</li>
+          <li data-c="lower">Lowercase letter</li>
+          <li data-c="upper">Uppercase letter</li>
+          <li data-c="num">Number</li>
+          <li data-c="sym">Special symbol</li>
+          <li data-c="pat">No common patterns</li>
+        </ul>
+        <p class="muted small mt" id="pwTip">Crack time assumes an offline attack at 10 billion guesses/second.</p>
 
-      <div class="contact-strip">
-        📞 Sampark / Enquiry: <a href="tel:+917738534756">+91 77385 34756</a>
+        <div class="divider"></div>
+        <label class="lbl">Cryptographic generator</label>
+        <div class="gen-out">
+          <input type="text" id="genOut" readonly aria-label="Generated password">
+          <button class="btn" type="button" id="genCopy" aria-label="Copy password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+          <button class="btn btn-primary" type="button" id="genBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>New</button>
+        </div>
+        <div class="range-row mt">
+          <span class="small muted">Length</span>
+          <input type="range" id="genLen" min="8" max="64" value="20" aria-label="Password length">
+          <span class="len-val" id="genLenVal">20</span>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="gUpper" checked> A–Z Uppercase</label>
+          <label class="toggle"><input type="checkbox" id="gLower" checked> a–z Lowercase</label>
+          <label class="toggle"><input type="checkbox" id="gNum" checked> 0–9 Numbers</label>
+          <label class="toggle"><input type="checkbox" id="gSym" checked> !@# Symbols</label>
+        </div>
+        <button class="btn btn-sm mt" type="button" id="genAudit">Audit generated password ↑</button>
+      </div>
+
+      <!-- CRYPTO -->
+      <div class="card reveal" id="crypto">
+        <div class="card-head">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div>
+          <div><h3>Cryptographic Hash & Encoding Lab</h3><p>Web Crypto SHA-256 · Base64 · URL</p></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="sha" role="tab" type="button">SHA-256</button>
+          <button class="tab" data-tab="b64" role="tab" type="button">Base64</button>
+          <button class="tab" data-tab="url" role="tab" type="button">URL</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-sha">
+          <label class="lbl" for="shaIn">Input text</label>
+          <textarea id="shaIn" placeholder="Type or paste text — hash updates live…" spellcheck="false"></textarea>
+          <div class="out-head"><span class="lbl" style="margin:0">SHA-256 digest (hex)</span>
+            <button class="btn btn-sm" type="button" data-copy="shaOut">Copy</button></div>
+          <div class="hash-out" id="shaOut">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</div>
+          <p class="muted small mt" id="shaMeta">0 bytes · 256-bit digest</p>
+        </div>
+
+        <div class="tab-panel" id="tab-b64">
+          <label class="lbl" for="b64In">Input</label>
+          <textarea id="b64In" placeholder="Text to encode, or Base64 to decode…" spellcheck="false"></textarea>
+          <div class="row mt">
+            <button class="btn btn-primary btn-sm" type="button" id="b64Enc">Encode →</button>
+            <button class="btn btn-sm" type="button" id="b64Dec">← Decode</button>
+            <button class="btn btn-sm" type="button" id="b64Swap">⇅ Swap</button>
+          </div>
+          <div class="out-head"><span class="lbl" style="margin:0">Output</span>
+            <button class="btn btn-sm" type="button" data-copy="b64Out">Copy</button></div>
+          <div class="hash-out" id="b64Out"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-url">
+          <label class="lbl" for="urlIn">Input</label>
+          <textarea id="urlIn" placeholder="https://example.com/search?q=hello world&lang=en" spellcheck="false"></textarea>
+          <div class="row mt">
+            <button class="btn btn-primary btn-sm" type="button" id="urlEnc">Encode →</button>
+            <button class="btn btn-sm" type="button" id="urlDec">← Decode</button>
+            <button class="btn btn-sm" type="button" id="urlSwap">⇅ Swap</button>
+          </div>
+          <div class="out-head"><span class="lbl" style="margin:0">Output</span>
+            <button class="btn btn-sm" type="button" data-copy="urlOut">Copy</button></div>
+          <div class="hash-out" id="urlOut"></div>
+        </div>
+      </div>
+
+      <!-- JSON -->
+      <div class="card wide reveal" id="json">
+        <div class="card-head">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></div>
+          <div><h3>Developer JSON Formatter & Validator</h3><p>Beautify, minify and validate with precise error location</p></div>
+        </div>
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn btn-primary btn-sm" type="button" id="jFormat">Format</button>
+          <button class="btn btn-sm" type="button" id="jMinify">Minify</button>
+          <button class="btn btn-sm" type="button" id="jValidate">Validate</button>
+          <select id="jIndent" style="width:auto;padding:8px 12px;font-size:.8rem" aria-label="Indentation">
+            <option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option>
+          </select>
+          <button class="btn btn-sm" type="button" id="jSample">Load sample</button>
+          <button class="btn btn-sm" type="button" id="jClear">Clear</button>
+          <button class="btn btn-sm" type="button" id="jCopy" style="margin-left:auto">Copy output</button>
+        </div>
+        <div class="json-wrap">
+          <div>
+            <label class="lbl" for="jIn">Raw JSON input</label>
+            <div class="code-box" id="jInBox"><textarea id="jIn" spellcheck="false" placeholder='{"paste": "your JSON here"}'></textarea></div>
+          </div>
+          <div>
+            <label class="lbl">Output</label>
+            <div class="code-box" id="jOutBox"><pre class="json-out" id="jOut"><span class="muted">Formatted output appears here…</span></pre></div>
+          </div>
+        </div>
+        <div class="err-box" id="jMsg"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="pill-tag">🙏 With Love &amp; Gratitude</div>
-    <h2 class="thank-you-title">Thank You</h2>
-    <p class="thank-you-msg">
-      Thank you for gracing our celebration with your love. May Mahadev &amp; Mata Gauri bless you and your family always.
-    </p>
-    <div class="couple-sign">Sujata &amp; Gitesh</div>
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal"><div><h2>About the Developer</h2><p>The engineer behind SecuDev Pro</p></div></div>
+    <div class="card reveal">
+      <div class="about">
+        <div class="avatar" aria-hidden="true">SP</div>
+        <div>
+          <h3>Sahil Pathak</h3>
+          <div class="role">Software & Security Tools Developer</div>
+          <p class="bio">I design and build fast, privacy-first developer and security tooling for teams and businesses. SecuDev Pro brings enterprise-grade utilities into a single, beautiful interface — with all processing done locally in your browser. Available for custom builds, white-label licensing and freelance projects.</p>
+          <div class="chips">
+            <span class="chip">JavaScript</span><span class="chip">Web Crypto</span><span class="chip">Security Tooling</span><span class="chip">Full-Stack</span><span class="chip">UI/UX</span>
+          </div>
+          <div class="socials">
+            <!-- ✏️ Replace YOUR_GITHUB_USERNAME and YOUR_INSTAGRAM_USERNAME below -->
+            <a class="social" href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+            </a>
+            <a class="social" href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+            </a>
+            <a class="social" href="mailto:sppathakji123@gmail.com" aria-label="Email" title="sppathakji123@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+            <button class="btn" type="button" data-open-modal style="height:46px">Hire / License</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <!-- Shiv-Shakti Blessing Silhouette Illustration -->
-    <svg class="shiv-parvati-banner" viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg">
-      <!-- Banana Leaves Background -->
-      <path d="M0 40 Q70 20 110 95 Q55 100 0 85 Z" fill="#499b4a"/>
-      <path d="M400 40 Q330 20 290 95 Q345 100 400 85 Z" fill="#3c873d"/>
-      <!-- Mata Gauri (Left) -->
-      <path d="M95 175 C98 115, 128 96, 155 96 C178 96, 192 118, 195 175 Z" fill="#e69d35"/>
-      <circle cx="152" cy="74" r="24" fill="#231815"/>
-      <!-- Gajra Flowers -->
-      <path d="M138 92 Q146 130 142 162" stroke="#fff9e6" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 7"/>
-      <!-- Mahadev (Right) -->
-      <path d="M175 175 C180 105, 215 86, 252 86 C292 86, 322 108, 328 175 Z" fill="#6fa8dc"/>
-      <!-- Tiger Skin Shawl -->
-      <path d="M182 175 C195 136, 265 132, 322 175 Z" fill="#d9822b"/>
-      <!-- Mahadev Jata & Crescent Moon -->
-      <circle cx="248" cy="64" r="27" fill="#2b1e19"/>
-      <circle cx="248" cy="36" r="13" fill="#2b1e19"/>
-      <path d="M276 44 A11 11 0 1 0 286 58 A8 8 0 1 1 276 44 Z" fill="#ffe699"/>
-      <!-- Rudraksha Armband -->
-      <path d="M286 122 Q304 128 316 120" stroke="#7a3e1d" stroke-width="5" stroke-linecap="round"/>
-    </svg>
-  </footer>
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    © 2026 Engineered & Developed by <strong>Sahil Pathak</strong> | Contact: <a href="mailto:sppathakji123@gmail.com">sppathakji123@gmail.com</a>
+  </div>
+</footer>
 
+<!-- ============ CONTACT MODAL ============ -->
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3 id="modalTitle">Contact / Buy License</h3><p class="muted small">Enterprise licensing, custom builds or support — I reply within 24 hours.</p></div>
+      <button class="close-x" type="button" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label class="lbl" for="cName">Client name</label>
+        <input type="text" id="cName" placeholder="Jane Doe" autocomplete="name" maxlength="80">
+        <div class="field-err" id="eName"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="cEmail">Email</label>
+        <input type="email" id="cEmail" placeholder="jane@company.com" autocomplete="email" maxlength="120">
+        <div class="field-err" id="eEmail"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="cPlan">Interest</label>
+        <select id="cPlan">
+          <option>Enterprise License</option><option>Team License</option><option>Custom Development</option><option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="cMsg">Message</label>
+        <textarea id="cMsg" placeholder="Tell me about your requirements…" maxlength="1500"></textarea>
+        <div class="field-err" id="eMsg"></div>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%;padding:14px">Prepare Email →</button>
+    </form>
+    <div class="success" id="success">
+      <div class="check-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h3 style="font-size:1.25rem;margin-bottom:6px">Thank you, <span id="sName"></span>!</h3>
+      <p class="muted small" style="margin-bottom:18px">Your email has been prepared in your mail app, addressed to <b style="color:var(--text)">sppathakji123@gmail.com</b>. Just press <b style="color:var(--text)">Send</b> and you'll hear back within 24 hours.</p>
+      <p class="muted small" style="margin-bottom:18px">Mail app didn't open? Write directly to <a href="mailto:sppathakji123@gmail.com" style="color:var(--cyan)">sppathakji123@gmail.com</a>.</p>
+      <button class="btn" type="button" id="successClose" style="width:100%">Close</button>
+    </div>
+  </div>
 </div>
 
-<!-- Floating Music Button -->
-<button class="music-fab" id="musicBtn" onclick="toggleMusic()" title="Play / Pause Music">🎵</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  // Ambient Floating Petals
-  const petalsLayer = document.getElementById('petalsLayer');
-  const petalColors = ['#f6a6b2', '#ffd166', '#90cdf4', '#fbcfe8'];
-  for (let i = 0; i < 16; i++) {
-    const p = document.createElement('div');
-    p.className = 'petal';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.background = petalColors[i % petalColors.length];
-    p.style.animationDuration = (8 + Math.random() * 7) + 's';
-    p.style.animationDelay = (Math.random() * 6) + 's';
-    petalsLayer.appendChild(p);
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var CONTACT_EMAIL = 'sppathakji123@gmail.com';
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
-  // Smooth Scroll on Tap to Open
-  function openInvitation() {
-    startMusicIfNeeded();
-    document.getElementById('unionSection').scrollIntoView({ behavior: 'smooth' });
+  /* ---------- Toast ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
-  // Countdown Timer (27 January 2027, 04:00 AM)
-  const targetDate = new Date('January 27, 2027 04:00:00').getTime();
-
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const diff = targetDate - now;
-    if (diff <= 0) return;
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-
-    document.getElementById('days').textContent = String(days).padStart(2, '0');
-    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('mins').textContent = String(mins).padStart(2, '0');
-    document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+  /* ---------- Clipboard (with fallback) ---------- */
+  function copyText(text) {
+    if (!text) { toast('Nothing to copy'); return; }
+    var done = function () { toast('✓ Copied to clipboard'); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : toast('Copy failed'); });
+    } else {
+      legacyCopy(text) ? done() : toast('Copy failed');
+    }
   }
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copyText($(b.getAttribute('data-copy')).textContent.trim()); });
+  });
 
-  // Trishul Reveal + Confetti Burst
-  function revealCountdown() {
-    startMusicIfNeeded();
-    document.getElementById('trishulCard').style.display = 'none';
-    document.getElementById('countdownCard').style.display = 'block';
-    launchConfetti();
+  /* ---------- Reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  function launchConfetti() {
-    const canvas = document.getElementById('confettiCanvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+  /* =========================================================
+     1. NETWORK & IP INTELLIGENCE
+     ========================================================= */
+  function browserInfo() {
+    var ua = navigator.userAgent, browser = 'Unknown', os = 'Unknown', m;
+    if ((m = ua.match(/Edg\/([\d.]+)/))) browser = 'Edge ' + m[1].split('.')[0];
+    else if ((m = ua.match(/OPR\/([\d.]+)/))) browser = 'Opera ' + m[1].split('.')[0];
+    else if ((m = ua.match(/SamsungBrowser\/([\d.]+)/))) browser = 'Samsung Internet ' + m[1].split('.')[0];
+    else if ((m = ua.match(/Firefox\/([\d.]+)/))) browser = 'Firefox ' + m[1].split('.')[0];
+    else if ((m = ua.match(/CriOS\/([\d.]+)/))) browser = 'Chrome iOS ' + m[1].split('.')[0];
+    else if ((m = ua.match(/Chrome\/([\d.]+)/))) browser = 'Chrome ' + m[1].split('.')[0];
+    else if ((m = ua.match(/Version\/([\d.]+).*Safari/))) browser = 'Safari ' + m[1].split('.')[0];
 
-    const colors = ['#e53935', '#ffb300', '#1e88e5', '#43a047', '#ec407a', '#8e24aa'];
-    const pieces = Array.from({ length: 95 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height * 0.4 - 40,
-      w: 7 + Math.random() * 6,
-      h: 10 + Math.random() * 6,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      vy: 2.5 + Math.random() * 3.5,
-      vx: (Math.random() - 0.5) * 3,
-      rot: Math.random() * 360,
-      vrot: (Math.random() - 0.5) * 8
-    }));
+    if (/Windows NT 10/.test(ua)) os = 'Windows 10/11';
+    else if (/Windows/.test(ua)) os = 'Windows';
+    else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS';
+    else if (/Android ([\d.]+)/.test(ua)) os = 'Android ' + ua.match(/Android ([\d.]+)/)[1];
+    else if (/Mac OS X/.test(ua)) os = 'macOS';
+    else if (/CrOS/.test(ua)) os = 'ChromeOS';
+    else if (/Linux/.test(ua)) os = 'Linux';
 
-    let frame = 0;
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vrot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return {
+      browser: browser, os: os,
+      screen: window.screen.width + '×' + window.screen.height + ' @' + (window.devicePixelRatio || 1) + 'x',
+      lang: navigator.language || '—',
+      tz: (Intl.DateTimeFormat().resolvedOptions().timeZone) || '—',
+      conn: conn && conn.effectiveType ? conn.effectiveType.toUpperCase() + (conn.downlink ? ' · ~' + conn.downlink + ' Mbps' : '') : 'Not exposed',
+      cores: navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' threads' : '—',
+      cookies: navigator.cookieEnabled ? 'Enabled' : 'Disabled'
+    };
+  }
+
+  function fetchJSON(url, ms) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 7000);
+    return fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+      .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (e) { clearTimeout(timer); throw e; });
+  }
+
+  // Provider chain: ipapi.co → ipwho.is → ipify (IP only)
+  function lookupIP() {
+    return fetchJSON('https://ipapi.co/json/').then(function (d) {
+      if (!d || d.error || !d.ip) throw new Error(d && d.reason ? d.reason : 'ipapi failed');
+      return { ip: d.ip, isp: d.org || d.asn || '—', city: d.city, region: d.region, country: d.country_name, cc: d.country_code, asn: d.asn, src: 'ipapi.co' };
+    }).catch(function () {
+      return fetchJSON('https://ipwho.is/').then(function (d) {
+        if (!d || d.success === false || !d.ip) throw new Error('ipwho failed');
+        var c = d.connection || {};
+        return { ip: d.ip, isp: c.isp || c.org || '—', city: d.city, region: d.region, country: d.country, cc: d.country_code, asn: c.asn ? 'AS' + c.asn : '', src: 'ipwho.is' };
       });
-      frame++;
-      if (frame < 165) {
-        requestAnimationFrame(animate);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }).catch(function () {
+      return fetchJSON('https://api.ipify.org?format=json').then(function (d) {
+        return { ip: d.ip, isp: 'Unavailable', city: '', region: '', country: '', cc: '', asn: '', src: 'ipify (IP only)' };
+      });
+    });
+  }
+
+  function flag(cc) {
+    if (!cc || cc.length !== 2) return '';
+    return String.fromCodePoint.apply(null, cc.toUpperCase().split('').map(function (c) { return 127397 + c.charCodeAt(0); })) + ' ';
+  }
+
+  function renderIP(data) {
+    var b = browserInfo();
+    var loc = [data && data.city, data && data.region].filter(Boolean).join(', ') || '—';
+    var items = [
+      ['ISP / Organization', data ? (data.isp || '—') : null],
+      ['City / Region', data ? loc : null],
+      ['Country', data ? (data.country ? flag(data.cc) + data.country : '—') : null],
+      ['ASN', data ? (data.asn || '—') : null],
+      ['Browser', b.browser], ['Operating System', b.os],
+      ['Screen', b.screen], ['Timezone', b.tz],
+      ['Language', b.lang], ['Network Type', b.conn],
+      ['CPU', b.cores], ['Cookies', b.cookies]
+    ];
+    $('ipGrid').innerHTML = items.map(function (it) {
+      var v = it[1] === null ? '<span class="skeleton"></span>' : escapeHtml(it[1]);
+      return '<div class="info"><small>' + it[0] + '</small><b>' + v + '</b></div>';
+    }).join('');
+  }
+
+  var currentIP = '';
+  function loadIP() {
+    var st = $('ipStatus');
+    st.className = 'status warn'; st.textContent = '● Scanning';
+    $('ipAddr').innerHTML = '<span class="skeleton" style="width:220px"></span>';
+    currentIP = '';
+    renderIP(null);
+    lookupIP().then(function (d) {
+      currentIP = d.ip;
+      $('ipAddr').textContent = d.ip;
+      renderIP(d);
+      st.className = 'status ok'; st.textContent = '● Live · ' + d.src;
+    }).catch(function () {
+      $('ipAddr').textContent = 'Unavailable';
+      renderIP({ isp: 'Blocked', city: '', region: '', country: '', asn: '' });
+      st.className = 'status err'; st.textContent = '● Lookup blocked';
+      toast('IP lookup blocked (ad-blocker or network). Try Refresh.');
+    });
+  }
+  $('refreshIp').addEventListener('click', loadIP);
+  $('copyIp').addEventListener('click', function () { copyText(currentIP); });
+  loadIP();
+
+  /* =========================================================
+     2. PASSWORD AUDITOR & GENERATOR
+     ========================================================= */
+  var COMMON = ['password', '123456', '12345678', 'qwerty', 'abc123', 'letmein', 'welcome', 'admin', 'iloveyou', 'monkey',
+    'dragon', 'football', 'baseball', 'master', 'sunshine', 'princess', 'login', 'passw0rd', 'starwars', 'trustno1', 'shadow', 'superman', 'india'];
+  var SEQS = ['abcdefghijklmnopqrstuvwxyz', '01234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+
+  function hasSequence(pw) {
+    var p = pw.toLowerCase();
+    for (var s = 0; s < SEQS.length; s++) {
+      var seq = SEQS[s], rev = seq.split('').reverse().join('');
+      for (var i = 0; i + 4 <= seq.length; i++) {
+        var chunk = seq.substr(i, 4);
+        if (p.indexOf(chunk) !== -1 || p.indexOf(rev.substr(i, 4)) !== -1) return true;
       }
     }
-    animate();
+    return false;
   }
 
-  // Direct WhatsApp RSVP to +91 77385 34756
-  function sendRSVP(e) {
-    e.preventDefault();
-    const name = document.getElementById('guestName').value.trim();
-    const phone = document.getElementById('guestPhone').value.trim();
-    const status = document.getElementById('attendance').value;
-    const guests = document.getElementById('guestCount').value;
+  function analyze(pw) {
+    var checks = {
+      len: pw.length >= 12,
+      lower: /[a-z]/.test(pw),
+      upper: /[A-Z]/.test(pw),
+      num: /\d/.test(pw),
+      sym: /[^A-Za-z0-9]/.test(pw)
+    };
+    var pool = 0;
+    if (checks.lower) pool += 26;
+    if (checks.upper) pool += 26;
+    if (checks.num) pool += 10;
+    if (checks.sym) pool += 33;
+    if (/[^\x00-\x7F]/.test(pw)) pool += 100;
 
-    const msg =
-      `🙏 *Namaste! Wedding RSVP — Sujata & Gitesh* 🙏%0A%0A` +
-      `👤 *Name:* ${encodeURIComponent(name)}%0A` +
-      `📞 *Mobile:* ${encodeURIComponent(phone)}%0A` +
-      `✨ *Response:* ${encodeURIComponent(status)}%0A` +
-      `👨‍👩‍👧‍👦 *Total Guests:* ${encodeURIComponent(guests)}`;
+    var entropy = pw.length ? pw.length * Math.log2(Math.max(pool, 1)) : 0;
+    var lower = pw.toLowerCase();
+    var leet = lower.replace(/0/g, 'o').replace(/[1!]/g, 'i').replace(/3/g, 'e').replace(/[4@]/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't');
+    var isCommon = COMMON.some(function (w) { return lower.indexOf(w) !== -1 || leet.indexOf(w) !== -1; });
+    var repeats = /(.)\1{2,}/.test(pw);
+    var seq = hasSequence(pw);
+    var uniqueRatio = pw.length ? new Set(pw.split('')).size / pw.length : 1;
 
-    window.open(`https://wa.me/917738534756?text=${msg}`, '_blank');
+    if (isCommon) entropy *= 0.35;
+    if (seq) entropy *= 0.75;
+    if (repeats) entropy *= 0.8;
+    if (uniqueRatio < 0.5) entropy *= 0.7;
+    checks.pat = pw.length > 0 && !isCommon && !seq && !repeats;
+
+    var score = entropy < 28 ? 0 : entropy < 36 ? 1 : entropy < 60 ? 2 : entropy < 80 ? 3 : 4;
+    return { checks: checks, entropy: entropy, score: score, isCommon: isCommon, seq: seq, repeats: repeats };
   }
 
-  // Soft Sacred Flute/Bell Synthesizer Music (Works Offline & Everywhere)
-  let audioCtx = null;
-  let isPlaying = false;
-  let melodyTimer = null;
-
-  function playSacredNote(freq, duration) {
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.15);
-    gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  }
-
-  function startMelodyLoop() {
-    // Raag Yaman / Shiv Ranjani peaceful wedding notes
-    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00];
-    let idx = 0;
-    playSacredNote(notes[0], 1.4);
-    melodyTimer = setInterval(() => {
-      if (!isPlaying) return;
-      idx = (idx + 1) % notes.length;
-      playSacredNote(notes[idx], 1.4);
-    }, 950);
-  }
-
-  function startMusicIfNeeded() {
-    if (!isPlaying) toggleMusic();
-  }
-
-  function toggleMusic() {
-    const btn = document.getElementById('musicBtn');
-    if (!isPlaying) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      isPlaying = true;
-      btn.classList.add('playing');
-      btn.textContent = '🎶';
-      startMelodyLoop();
-    } else {
-      isPlaying = false;
-      btn.classList.remove('playing');
-      btn.textContent = '🎵';
-      clearInterval(melodyTimer);
+  function crackTime(bits) {
+    // average case: half the keyspace, 1e10 guesses/sec (GPU cluster, fast hash)
+    var log10Seconds = bits * Math.log10(2) - Math.log10(2) - 10;
+    if (log10Seconds < 0) return 'Instantly';
+    var s = Math.pow(10, log10Seconds);
+    var units = [['second', 1], ['minute', 60], ['hour', 3600], ['day', 86400], ['month', 2629800], ['year', 31557600], ['century', 3155760000]];
+    if (log10Seconds > Math.log10(3155760000 * 1e6)) return 'Millions of centuries+';
+    for (var i = units.length - 1; i >= 0; i--) {
+      if (s >= units[i][1]) {
+        var n = Math.round(s / units[i][1]);
+        var name = units[i][0];
+        if (n !== 1) name = name === 'century' ? 'centuries' : name + 's';
+        return (n >= 1000 ? n.toLocaleString() : n) + ' ' + name;
+      }
     }
+    return 'Instantly';
   }
-</script>
 
+  var LEVELS = [
+    { t: 'Very Weak', c: '#ef4444', w: 12 },
+    { t: 'Weak', c: '#f97316', w: 30 },
+    { t: 'Moderate', c: '#f59e0b', w: 55 },
+    { t: 'Strong', c: '#22c55e', w: 80 },
+    { t: 'Very Strong', c: '#22d3ee', w: 100 }
+  ];
+
+  function updateAudit() {
+    var pw = $('pwInput').value;
+    var meter = $('pwMeter');
+    if (!pw) {
+      meter.style.width = '0'; $('pwLabel').textContent = '—'; $('pwLabel').style.color = '';
+      $('pwEntropy').textContent = '0 bits'; $('pwCrack').textContent = '—';
+      document.querySelectorAll('#pwChecks li').forEach(function (li) { li.classList.remove('pass'); });
+      $('pwTip').textContent = 'Crack time assumes an offline attack at 10 billion guesses/second.';
+      return;
+    }
+    var r = analyze(pw), lv = LEVELS[r.score];
+    meter.style.width = lv.w + '%'; meter.style.background = lv.c;
+    $('pwLabel').textContent = lv.t; $('pwLabel').style.color = lv.c;
+    $('pwEntropy').textContent = Math.round(r.entropy) + ' bits';
+    $('pwCrack').textContent = crackTime(r.entropy);
+    document.querySelectorAll('#pwChecks li').forEach(function (li) {
+      li.classList.toggle('pass', !!r.checks[li.getAttribute('data-c')]);
+    });
+    var tip = r.isCommon ? '⚠ Contains a commonly breached word — attackers try these first.'
+      : r.seq ? '⚠ Keyboard or alphabet sequence detected — avoid "abcd", "1234", "qwer".'
+      : r.repeats ? '⚠ Repeated characters reduce strength.'
+      : r.score < 3 ? 'Tip: add length — each extra character multiplies crack time.'
+      : '✓ Excellent. Store it in a password manager.';
+    $('pwTip').textContent = tip;
+  }
+  $('pwInput').addEventListener('input', updateAudit);
+  $('pwToggle').addEventListener('click', function () {
+    var i = $('pwInput'), show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  var SETS = {
+    upper: 'ABCDEFGHJKLMNPQRSTUVWXYZ',
+    lower: 'abcdefghijkmnopqrstuvwxyz',
+    num: '23456789',
+    sym: '!@#$%^&*()-_=+[]{};:,.?/~'
+  };
+  // Unbiased random integer in [0, max) via rejection sampling
+  function randInt(max) {
+    var limit = Math.floor(0x100000000 / max) * max, buf = new Uint32Array(1);
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+  }
+  function generate() {
+    var len = parseInt($('genLen').value, 10);
+    var map = { gUpper: 'upper', gLower: 'lower', gNum: 'num', gSym: 'sym' };
+    var active = Object.keys(map).filter(function (k) { return $(k).checked; }).map(function (k) { return SETS[map[k]]; });
+    if (!active.length) { $('gLower').checked = true; active = [SETS.lower]; toast('At least one character set is required'); }
+    var all = active.join('');
+    var chars = active.map(function (set) { return set[randInt(set.length)]; }); // guarantee each set
+    while (chars.length < len) chars.push(all[randInt(all.length)]);
+    for (var i = chars.length - 1; i > 0; i--) { var j = randInt(i + 1), t = chars[i]; chars[i] = chars[j]; chars[j] = t; }
+    $('genOut').value = chars.join('');
+  }
+  $('genLen').addEventListener('input', function () { $('genLenVal').textContent = this.value; generate(); });
+  ['gUpper', 'gLower', 'gNum', 'gSym'].forEach(function (id) { $(id).addEventListener('change', generate); });
+  $('genBtn').addEventListener('click', generate);
+  $('genCopy').addEventListener('click', function () { copyText($('genOut').value); });
+  $('genAudit').addEventListener('click', function () {
+    $('pwInput').value = $('genOut').value; updateAudit();
+    $('pwInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  generate();
+
+  /* =========================================================
+     3. HASH & ENCODING LAB
+     ========================================================= */
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      tab.classList.add('active');
+      $('tab-' + tab.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  var shaSeq = 0;
+  function sha256(text) {
+    var bytes = new TextEncoder().encode(text);
+    var mySeq = ++shaSeq;
+    if (!(window.crypto && crypto.subtle)) {
+      $('shaOut').textContent = 'Web Crypto unavailable — open the page over HTTPS.';
+      return;
+    }
+    crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+      if (mySeq !== shaSeq) return; // ignore stale results
+      $('shaOut').textContent = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+      $('shaMeta').textContent = bytes.length.toLocaleString() + ' bytes · 256-bit digest';
+    });
+  }
+  $('shaIn').addEventListener('input', function () { sha256(this.value); });
+  sha256('');
+
+  function b64encode(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64decode(str) {
+    var clean = str.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (clean.length % 4) clean += '=';
+    var bin = atob(clean), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  }
+  function setOut(id, text, isErr) {
+    var el = $(id);
+    el.textContent = text;
+    el.style.color = isErr ? '#fca5a5' : '';
+  }
+  $('b64Enc').addEventListener('click', function () { setOut('b64Out', b64encode($('b64In').value)); });
+  $('b64Dec').addEventListener('click', function () {
+    try { setOut('b64Out', b64decode($('b64In').value)); }
+    catch (e) { setOut('b64Out', '✕ Invalid Base64 input (or not UTF-8 text).', true); }
+  });
+  $('b64Swap').addEventListener('click', function () {
+    var o = $('b64Out');
+    if (o.style.color) return toast('Nothing valid to swap');
+    $('b64In').value = o.textContent; setOut('b64Out', '');
+  });
+
+  $('urlEnc').addEventListener('click', function () { setOut('urlOut', encodeURIComponent($('urlIn').value)); });
+  $('urlDec').addEventListener('click', function () {
+    try { setOut('urlOut', decodeURIComponent($('urlIn').value.replace(/\+/g, ' '))); }
+    catch (e) { setOut('urlOut', '✕ Malformed URL-encoded sequence.', true); }
+  });
+  $('urlSwap').addEventListener('click', function () {
+    var o = $('urlOut');
+    if (o.style.color) return toast('Nothing valid to swap');
+    $('urlIn').value = o.textContent; setOut('urlOut', '');
+  });
+
+  /* =========================================================
+     4. JSON FORMATTER & VALIDATOR
+     ========================================================= */
+  var lastJsonOut = '';
+  function highlight(json) {
+    return escapeHtml(json).replace(
+      /(&quot;(?:\\u[a-fA-F0-9]{4}|\\[^u]|(?!&quot;)[^\\])*?&quot;)(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?/g,
+      function (m, str, colon, bool) {
+        if (str) return colon ? '<span class="j-key">' + str + '</span>' + colon : '<span class="j-str">' + str + '</span>';
+        if (bool) return '<span class="j-bool">' + m + '</span>';
+        if (m === 'null') return '<span class="j-null">null</span>';
+        return '<span class="j-num">' + m + '</span>';
+      });
+  }
+
+  // Locate error line/column from the various engine message formats
+  function errorPosition(text, err) {
+    var msg = err.message || '', m, pos = null;
+    if ((m = msg.match(/line (\d+) column (\d+)/i))) return { line: +m[1], col: +m[2] };
+    if ((m = msg.match(/position (\d+)/i))) pos = +m[1];
+    else if (/unexpected end/i.test(msg)) pos = text.length;
+    if (pos === null) return null;
+    var before = text.slice(0, pos).split('\n');
+    return { line: before.length, col: before[before.length - 1].length + 1 };
+  }
+
+  function showMsg(kind, html) {
+    var box = $('jMsg');
+    box.className = 'err-box show ' + kind;
+    box.innerHTML = html;
+  }
+
+  function processJSON(mode) {
+    var raw = $('jIn').value;
+    var inBox = $('jInBox'), outBox = $('jOutBox');
+    inBox.classList.remove('error'); outBox.classList.remove('error');
+    if (!raw.trim()) {
+      lastJsonOut = '';
+      $('jOut').innerHTML = '<span class="muted">Formatted output appears here…</span>';
+      showMsg('bad', '✕ Input is empty. Paste some JSON first.');
+      return;
+    }
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      lastJsonOut = '';
+      inBox.classList.add('error'); outBox.classList.add('error');
+      var p = errorPosition(raw, e);
+      var lines = raw.split('\n');
+      $('jOut').innerHTML = lines.map(function (l, i) {
+        var safe = escapeHtml(l) || ' ';
+        return p && i + 1 === p.line ? '<span class="err-line">' + safe + '</span>' : safe;
+      }).join('\n');
+      showMsg('bad', '<b>✕ Invalid JSON</b>' + (p ? ' — line ' + p.line + ', column ' + p.col : '') +
+        '<br><span style="font-family:var(--mono);font-size:.8rem">' + escapeHtml(e.message) + '</span>');
+      if (p) {
+        var errLine = $('jOut').querySelector('.err-line');
+        if (errLine) errLine.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
+    var indentSel = $('jIndent').value, indent = indentSel === 'tab' ? '\t' : parseInt(indentSel, 10);
+    var out = mode === 'minify' ? JSON.stringify(data) : JSON.stringify(data, null, indent);
+    lastJsonOut = out;
+    $('jOut').innerHTML = highlight(out);
+    var type = Array.isArray(data) ? 'Array (' + data.length + ' items)' : data === null ? 'null' : typeof data === 'object' ? 'Object (' + Object.keys(data).length + ' keys)' : typeof data;
+    var size = new TextEncoder().encode(out).length;
+    var label = mode === 'minify' ? 'Minified' : mode === 'validate' ? 'Valid JSON' : 'Formatted';
+    showMsg('good', '<b>✓ ' + label + '</b> — root: ' + type + ' · ' + size.toLocaleString() + ' bytes');
+  }
+
+  $('jFormat').addEventListener('click', function () { processJSON('format'); });
+  $('jMinify').addEventListener('click', function () { processJSON('minify'); });
+  $('jValidate').addEventListener('click', function () { processJSON('validate'); });
+  $('jIndent').addEventListener('change', function () { if (lastJsonOut) processJSON('format'); });
+  $('jCopy').addEventListener('click', function () { copyText(lastJsonOut); });
+  $('jClear').addEventListener('click', function () {
+    $('jIn').value = ''; lastJsonOut = '';
+    $('jOut').innerHTML = '<span class="muted">Formatted output appears here…</span>';
+    $('jMsg').className = 'err-box';
+    $('jInBox').classList.remove('error'); $('jOutBox').classList.remove('error');
+  });
+  $('jSample').addEventListener('click', function () {
+    $('jIn').value = '{"product":"SecuDev Pro","version":"2.4.0","author":"Sahil Pathak","enterprise":true,"modules":["network","password","crypto","json"],"license":{"type":"commercial","seats":25,"expires":null},"rating":4.9}';
+    processJSON('format');
+  });
+  $('jIn').addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var s = this.selectionStart, en = this.selectionEnd;
+      this.value = this.value.slice(0, s) + '  ' + this.value.slice(en);
+      this.selectionStart = this.selectionEnd = s + 2;
+    } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      processJSON('format');
+    }
+  });
+
+  /* =========================================================
+     CONTACT MODAL
+     ========================================================= */
+  var modal = $('modal'), lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    $('contactForm').style.display = '';
+    $('success').classList.remove('show');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { $('cName').focus(); }, 250);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-modal]').forEach(function (b) { b.addEventListener('click', openModal); });
+  $('modalClose').addEventListener('click', closeModal);
+  $('successClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  $('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('cName').value.trim(), email = $('cEmail').value.trim(), msg = $('cMsg').value.trim(), plan = $('cPlan').value;
+    var ok = true;
+    $('eName').textContent = $('eEmail').textContent = $('eMsg').textContent = '';
+    if (name.length < 2) { $('eName').textContent = 'Please enter your name.'; ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('eEmail').textContent = 'Please enter a valid email address.'; ok = false; }
+    if (msg.length < 10) { $('eMsg').textContent = 'Message should be at least 10 characters.'; ok = false; }
+    if (!ok) return;
+
+    var subject = 'SecuDev Pro — ' + plan + ' inquiry from ' + name;
+    var body = 'Hello Sahil,\n\n' + msg + '\n\n' +
+      '----------------------------------------\n' +
+      'Client Name: ' + name + '\n' +
+      'Client Email: ' + email + '\n' +
+      'Interest: ' + plan + '\n' +
+      'Sent via: SecuDev Pro Enterprise v2.4\n';
+    var href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    window.location.href = href;
+
+    $('sName').textContent = name.split(' ')[0];
+    $('contactForm').style.display = 'none';
+    $('success').classList.add('show');
+    $('contactForm').reset();
+  });
+})();
+</script>
 </body>
 </html>
