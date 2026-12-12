@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sahil Pathak | Pro Utility &amp; OSINT Suite</title>
-<meta name="description" content="Free client-side toolkit: image cropper &amp; compressor, YouTube thumbnail extractor, domain OSINT recon, QR code and password generator. Built by Sahil Pathak.">
+<meta name="description" content="YouTube Creator &amp; SEO Suite and Advanced Background Remover by Sahil Pathak. Free, private, and runs in your browser.">
 <meta name="theme-color" content="#070b18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ESP%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#070b18;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);
   --bd:rgba(255,255,255,.14);--tx:#eef1ff;--mu:#a5afd6;
-  --a:#5eead4;--b:#818cf8;--c:#f472b6;--ok:#4ade80;--er:#fb7185;--r:18px;
+  --a:#5eead4;--b:#818cf8;--c:#f472b6;--ok:#4ade80;--er:#fb7185;--warn:#fbbf24;--r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -20,25 +20,27 @@ body{
   background:var(--bg);color:var(--tx);line-height:1.55;min-height:100vh;
   display:flex;flex-direction:column;overflow-x:hidden;-webkit-text-size-adjust:100%;
 }
-.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.42;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
 .o1{width:460px;height:460px;background:#4f46e5;top:-120px;left:-120px}
 .o2{width:420px;height:420px;background:#0d9488;top:35%;right:-140px;animation-delay:-6s}
 .o3{width:380px;height:380px;background:#be185d;bottom:-120px;left:25%;animation-delay:-11s}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,40px) scale(1.15)}}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
-a{color:var(--a)}
 
-/* NAV */
-nav{
-  position:sticky;top:0;z-index:40;background:rgba(7,11,24,.72);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);
-}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
-.brand{font-weight:800;font-size:1.05rem;letter-spacing:.2px;line-height:1.2;text-align:left}
-.brand b{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand small{display:block;font-weight:500;color:var(--mu);font-size:.72rem;letter-spacing:.04em}
+.topbar{text-align:center;padding:7px 12px;font-size:.78rem;letter-spacing:.05em;color:var(--mu);background:rgba(255,255,255,.04);border-bottom:1px solid var(--bd)}
+.topbar b{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.topbar i{font-style:normal;opacity:.5;margin:0 6px}
 
-/* BUTTONS / INPUTS */
+nav{position:sticky;top:0;z-index:40;background:rgba(7,11,24,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:#06101e;background:linear-gradient(135deg,var(--a),var(--b),var(--c));box-shadow:0 4px 16px rgba(129,140,248,.4)}
+.bn{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;line-height:1.15}
+.bn b{font-size:1.15rem;font-weight:800;letter-spacing:.2px}
+.bn i{color:var(--mu);font-style:normal;font-weight:300}
+.bn span{font-size:.86rem;font-weight:600;opacity:.92}
+.brand small{display:block;font-weight:500;color:var(--mu);font-size:.72rem;letter-spacing:.04em;margin-top:2px}
+
 button,.btn{
   appearance:none;border:1px solid var(--bd);background:var(--glass2);color:var(--tx);
   padding:10px 15px;border-radius:12px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
@@ -47,15 +49,15 @@ button,.btn{
 }
 button:hover:not(:disabled),.btn:hover{border-color:var(--a);transform:translateY(-1px)}
 button:active:not(:disabled){transform:scale(.97)}
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{opacity:.42;cursor:not-allowed}
 .primary{background:linear-gradient(135deg,var(--a),var(--b));color:#06101e;border:none;box-shadow:0 6px 22px rgba(94,234,212,.22)}
 .primary:hover:not(:disabled){box-shadow:0 8px 28px rgba(129,140,248,.4)}
 .sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
+.on-btn{background:linear-gradient(135deg,var(--a),var(--b));color:#06101e;border-color:transparent}
 label.l{display:block;font-size:.74rem;color:var(--mu);margin:0 0 6px;text-transform:uppercase;letter-spacing:.07em}
 input[type=text],input[type=email],input[type=number],select,textarea{
   width:100%;background:rgba(5,8,20,.55);color:var(--tx);border:1px solid var(--bd);
-  border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;outline:none;
-  transition:border-color .2s,box-shadow .2s;
+  border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;
 }
 select option{background:#0f1530;color:var(--tx)}
 textarea{min-height:100px;resize:vertical}
@@ -67,19 +69,25 @@ input[type=color]{width:100%;height:42px;padding:3px;border-radius:12px;backgrou
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fld{margin-bottom:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--mu);margin:2px 0 12px;cursor:pointer}
+.hint{font-size:.8rem;color:var(--mu);margin:8px 0}
+.info{font-size:.82rem;color:var(--mu);margin-top:6px;word-break:break-word}
+.st{font-size:.86rem;min-height:1.2em;margin-top:8px;word-break:break-word}
+.st.ok{color:var(--ok)}.st.er{color:var(--er)}
+.none{color:var(--mu);font-size:.84rem}
+.cnt{float:right;text-transform:none;letter-spacing:0;font-weight:700}
+.cnt.good{color:var(--ok)}.cnt.warn{color:var(--warn)}.cnt.bad{color:var(--er)}
 
-/* HERO */
-.hero{padding:44px 0 18px;text-align:center;animation:rise .8s ease both}
+.hero{padding:40px 0 14px;text-align:center;animation:rise .8s ease both}
 .badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--glass);font-size:.78rem;color:var(--mu);margin-bottom:16px}
-.hero h1{font-size:clamp(1.8rem,5.4vw,3.3rem);line-height:1.12;margin-bottom:14px;font-weight:800}
+.hero h1{font-size:clamp(1.8rem,5.2vw,3.1rem);line-height:1.12;margin-bottom:12px;font-weight:800}
 .hero h1 span{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mu);max-width:640px;margin:0 auto 20px}
+.hero p{color:var(--mu);max-width:620px;margin:0 auto 18px}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .chips a{padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--glass);color:var(--tx);text-decoration:none;font-size:.85rem;font-weight:600;transition:.2s}
 .chips a:hover{border-color:var(--a);transform:translateY(-2px)}
 
-/* CARDS */
-section.tool{margin:26px 0}
+section.tool{margin:26px 0;scroll-margin-top:84px}
 .glass{
   background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px;
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.35);
@@ -87,82 +95,27 @@ section.tool{margin:26px 0}
 .th{display:flex;align-items:center;gap:12px;font-size:1.2rem;margin-bottom:4px}
 .num{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#06101e;background:linear-gradient(135deg,var(--a),var(--b))}
 .sub{color:var(--mu);font-size:.9rem;margin:0 0 16px 46px}
-.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
-.grid-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.yh{font-size:1rem;margin:6px 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;background:rgba(5,8,20,.5);padding:4px;border-radius:14px;border:1px solid var(--bd)}
+.seg button{flex:1 1 auto;border:none;background:transparent;padding:9px 12px;font-size:.84rem}
+.seg button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#06101e}
+.seg button.on:hover{background:linear-gradient(135deg,var(--a),var(--b))}
+.ypane[hidden],.ctl[hidden]{display:none!important}
+.ypane{animation:fade .3s ease}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
 
-/* CROPPER */
-.drop{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
-  border:2px dashed var(--bd);border-radius:14px;padding:22px 12px;cursor:pointer;color:var(--mu);
-  transition:.2s;margin-bottom:12px;
-}
-.drop:hover,.drop.over{border-color:var(--a);background:rgba(94,234,212,.06);color:var(--tx)}
-.drop strong{color:var(--tx)}
-.stage{
-  background:repeating-conic-gradient(#1a2142 0 25%,#141a36 0 50%) 0 0/20px 20px;
-  border-radius:14px;border:1px solid var(--bd);padding:8px;display:flex;justify-content:center;
-  align-items:center;min-height:160px;overflow:hidden;
-}
-#cropCanvas{display:block;touch-action:none;max-width:100%;border-radius:6px}
-.hint{font-size:.78rem;color:var(--mu);margin-top:8px}
-.ratios{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.ratios button{padding:7px 12px;font-size:.82rem}
-.ratios button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#06101e;border-color:transparent}
-.pvbox{background:rgba(5,8,20,.55);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center;margin:10px 0}
-.pvbox canvas{max-width:100%;height:auto;border-radius:6px;background:repeating-conic-gradient(#1a2142 0 25%,#141a36 0 50%) 0 0/14px 14px}
-.info{font-size:.82rem;color:var(--mu);margin-top:6px;word-break:break-word}
-.chk{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--mu);margin:2px 0 12px;cursor:pointer}
-
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
-.steps span{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:var(--mu);padding:5px 11px;border:1px solid var(--bd);border-radius:999px;background:var(--glass)}
-.steps b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#06101e;font-size:.72rem}
-.brand{display:flex;align-items:center;gap:11px}
-.brand .logo{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:#06101e;background:linear-gradient(135deg,var(--a),var(--b),var(--c));box-shadow:0 4px 16px rgba(129,140,248,.4)}
-.bn{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;line-height:1.15}
-.bn b{font-size:1.15rem;font-weight:800;letter-spacing:.2px}
-.bn i{color:var(--mu);font-style:normal;font-weight:300}
-.bn span{font-size:.86rem;font-weight:600;color:var(--tx);opacity:.92}
-@media (max-width:520px){.bn i{display:none}.bn b{font-size:1.05rem}.bn span{flex-basis:100%;font-size:.7rem;color:var(--mu);font-weight:600;letter-spacing:.07em;text-transform:uppercase}.brand small{display:none}.brand .logo{width:36px;height:36px}}
-#t1 .glass{max-width:900px;margin-left:auto;margin-right:auto;padding:16px}
-#t1 .drop{padding:12px 10px;margin-bottom:10px}
-#t1 .stage{min-height:130px}
-#t1 .ratios{gap:5px;margin-bottom:10px}
-#t1 .ratios button{padding:5px 9px;font-size:.76rem}
-#t1 .pvbox{padding:8px}
-#t1 .pvbox canvas{max-height:150px;width:auto}
-@media (min-width:821px){#t1 .grid2{grid-template-columns:1fr 1fr;gap:16px}}
-button.tag{padding:4px 11px;font-size:.78rem;font-weight:500;border-radius:999px}
-.ailog{max-height:380px;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:14px;background:rgba(5,8,20,.45);margin-bottom:10px}
-.msg{padding:10px 13px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;word-break:break-word;max-width:94%;animation:fade .3s ease}
-.msg.u{align-self:flex-end;background:linear-gradient(135deg,rgba(94,234,212,.22),rgba(129,140,248,.25));border:1px solid var(--bd)}
-.msg.a{align-self:flex-start;background:var(--glass2);border:1px solid var(--bd)}
-#aiIn{min-height:48px;resize:none}
-#t3ai .chips{justify-content:flex-start;margin-bottom:10px}
-#t3ai .chips button{font-size:.78rem;padding:6px 11px}
-[hidden]{display:none!important}
-.topbar{text-align:center;padding:7px 12px;font-size:.78rem;letter-spacing:.05em;color:var(--mu);background:rgba(255,255,255,.04);border-bottom:1px solid var(--bd)}
-.topbar b{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-.topbar i{font-style:normal;opacity:.5;margin:0 6px}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mu);padding:5px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--glass);margin:0 0 14px 46px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-@media (max-width:820px){.pill{margin-left:0}}
-.msg .lbl{display:block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:3px}
-.think{opacity:.75;animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.bgstage{margin-top:12px;border:1px solid var(--bd);border-radius:14px;padding:8px;background:repeating-conic-gradient(#1a2142 0 25%,#141a36 0 50%) 0 0/20px 20px;display:flex;justify-content:center;align-items:center;min-height:130px}
-#bgCanvas{display:block;max-width:100%;max-height:420px;width:auto;height:auto;border-radius:6px}
-.tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:12px 0}
-.stat{background:rgba(5,8,20,.5);border:1px solid var(--bd);border-radius:12px;padding:8px 6px;text-align:center}
-.stat b{display:block;font-size:1.1rem}
-.stat span{font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
-/* YT */
+/* YouTube */
+.trow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:rgba(5,8,20,.5);margin-top:8px;animation:fade .3s ease both}
+.trow .t{flex:1;font-weight:600;font-size:.94rem;word-break:break-word}
+.trow small{color:var(--mu);font-size:.72rem;white-space:nowrap}
+.gh2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tag{font-size:.78rem;padding:5px 11px;border-radius:999px;border:1px solid var(--bd);background:var(--glass);color:#cfd6ff;cursor:pointer}
+.tag:hover{border-color:var(--a)}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
 .thumb{background:rgba(5,8,20,.5);border:1px solid var(--bd);border-radius:14px;overflow:hidden;animation:fade .4s ease both}
 .thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b1126}
@@ -170,58 +123,45 @@ button.tag{padding:4px 11px;font-size:.78rem;font-weight:500;border-radius:999px
 .thumb .tt{font-weight:700;font-size:.92rem}
 .thumb .ts{font-size:.76rem;color:var(--mu);margin-bottom:8px}
 .vinfo{margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--bd);background:rgba(5,8,20,.5)}
-.vinfo .vt{font-weight:700;font-size:1.02rem;word-break:break-word}
+.vinfo .vt{font-weight:700;font-size:1.02rem;word-break:break-word;margin:8px 0 2px}
+.score{display:flex;align-items:center;gap:16px;margin:18px 0 6px}
+.ring{--p:0;--rc:#5eead4;flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--p) * 1%),rgba(255,255,255,.1) 0)}
+.ring b{width:76px;height:76px;border-radius:50%;background:#0e1430;display:grid;place-items:center;font-size:1.6rem}
+.score .sl{font-size:1.1rem;font-weight:800}
+.chk-i{display:flex;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font-size:.88rem}
+.chk-i i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;color:#06101e}
+.chk-i i.p{background:var(--ok)}.chk-i i.w{background:var(--warn)}.chk-i i.f{background:var(--er)}
+.chk-i small{display:block;color:var(--mu);font-size:.78rem}
 
-/* DNS */
-.dns{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
-.dcard{background:rgba(5,8,20,.5);border:1px solid var(--bd);border-radius:14px;padding:12px;animation:fade .4s ease both}
-.dcard h4{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;margin-bottom:8px}
-.dcard h4 span{font-size:.72rem;color:var(--mu);font-weight:500}
-.rec{padding:7px 0;border-top:1px solid rgba(255,255,255,.07);font-size:.82rem;word-break:break-all}
-.rec small{display:block;color:var(--mu);font-size:.7rem}
-.none{color:var(--mu);font-size:.84rem}
-.osint{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
-.osint a{display:block;padding:11px 13px;border:1px solid var(--bd);border-radius:12px;background:rgba(5,8,20,.5);text-decoration:none;color:var(--tx);transition:.2s}
-.osint a:hover{border-color:var(--a);transform:translateY(-2px)}
-.osint a b{display:block;font-size:.9rem}
-.osint a span{font-size:.76rem;color:var(--mu)}
-.gh{margin:16px 0 0;font-size:.82rem;color:var(--a);text-transform:uppercase;letter-spacing:.08em}
+/* Background remover */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:2px dashed var(--bd);border-radius:14px;padding:18px 12px;cursor:pointer;color:var(--mu);transition:.2s;margin-bottom:14px}
+.drop:hover,.drop.over{border-color:var(--a);background:rgba(94,234,212,.06);color:var(--tx)}
+.drop strong{color:var(--tx)}
+.bgview{position:relative;max-height:520px;overflow:auto;border-radius:14px;border:1px solid var(--bd);padding:8px;background:repeating-conic-gradient(#1a2142 0 25%,#141a36 0 50%) 0 0/20px 20px;min-height:160px;display:flex;justify-content:center;align-items:flex-start}
+#bgCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:6px}
+#bgCanvas.wand{cursor:pointer}
+.empty{align-self:center;color:var(--mu);font-size:.9rem;padding:40px 0}
+.zoomrow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.zoomrow .zv{min-width:44px;text-align:center;font-weight:700;font-size:.86rem}
+.brushrow{display:grid;grid-template-columns:1fr;gap:4px;margin:10px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.outrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-top:12px}
+.outrow .full{grid-column:1/-1}
+.stepline{font-size:.8rem;color:var(--mu);margin:0 0 8px}
 
-/* QR / PASS */
-.qrbox{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
-.qrframe{background:#fff;padding:8px;border-radius:14px;line-height:0;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-.qrframe canvas{width:min(260px,70vw);height:auto;display:block}
-.pwout{display:flex;gap:8px}
-.pwout input{font-size:1.02rem;letter-spacing:.5px}
-.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}
-.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s,background .35s}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 14px}
-
-/* PROFILE */
-.profile{display:flex;gap:20px;align-items:flex-start}
-.avatar{
-  flex:none;width:92px;height:92px;border-radius:26px;display:grid;place-items:center;font-weight:800;font-size:1.9rem;
-  color:#06101e;background:linear-gradient(135deg,var(--a),var(--b),var(--c));
-  box-shadow:0 0 0 5px rgba(129,140,248,.15),0 12px 34px rgba(244,114,182,.28);animation:float 4s ease-in-out infinite;
-}
+/* Developer intro */
+.dev{display:flex;gap:20px;align-items:flex-start}
+.avatar{flex:none;width:92px;height:92px;border-radius:26px;display:grid;place-items:center;font-weight:800;font-size:1.9rem;color:#06101e;background:linear-gradient(135deg,var(--a),var(--b),var(--c));box-shadow:0 0 0 5px rgba(129,140,248,.15),0 12px 34px rgba(244,114,182,.28);animation:float 4s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.profile h3{font-size:1.3rem}
-.role{color:var(--a);font-size:.92rem;margin-bottom:8px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.tag{font-size:.76rem;padding:4px 11px;border-radius:999px;border:1px solid var(--bd);background:var(--glass);color:#cfd6ff}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mu);margin-bottom:4px}
+.dev h3{font-size:1.3rem}
+.role{color:var(--a);font-size:.92rem;margin:2px 0 8px}
+.dev p.bio{color:var(--mu);font-size:.95rem;margin-bottom:12px}
 
-/* STATUS / TOAST */
-.st{font-size:.86rem;min-height:1.2em;margin-top:8px;word-break:break-word}
-.st.ok{color:var(--ok)}.st.er{color:var(--er)}
-#toast{
-  position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;
-  background:#10183a;border:1px solid var(--bd);padding:11px 18px;border-radius:12px;font-size:.9rem;
-  z-index:100;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);
-}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-#toast.er{border-color:var(--er)}#toast.ok{border-color:var(--ok)}
+footer{margin-top:auto;border-top:1px solid var(--bd);padding:22px 0;text-align:center;color:var(--mu);font-size:.85rem;background:rgba(7,11,24,.6)}
+footer a{color:var(--a);text-decoration:none}
 
-/* MODAL */
+/* Modal + toast */
 .mbg{position:fixed;inset:0;background:rgba(4,7,18,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
 .mbg.open{display:flex;animation:fade .25s ease}
 .modal{width:100%;max-width:450px;max-height:92vh;overflow:auto;background:#0e1430;border:1px solid var(--bd);border-radius:20px;padding:22px;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -229,21 +169,30 @@ button.tag{padding:4px 11px;font-size:.78rem;font-weight:500;border-radius:999px
 .confirm{display:none;text-align:center;padding:10px 2px}
 .confirm.show{display:block;animation:fade .3s ease}
 .check{width:56px;height:56px;border-radius:50%;background:rgba(74,222,128,.15);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px;font-size:1.7rem}
-
-footer{margin-top:auto;border-top:1px solid var(--bd);padding:22px 0;text-align:center;color:var(--mu);font-size:.85rem;background:rgba(7,11,24,.6)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#10183a;border:1px solid var(--bd);padding:11px 18px;border-radius:12px;font-size:.9rem;z-index:100;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.er{border-color:var(--er)}#toast.ok{border-color:var(--ok)}
 
 @media (max-width:820px){
-  .grid2,.grid-eq{grid-template-columns:1fr}
-  .profile{flex-direction:column;align-items:center;text-align:center}
-  .profile .row,.tags{justify-content:center}
+  .two{grid-template-columns:1fr}
   .sub{margin-left:0}
+  .dev{flex-direction:column;align-items:center;text-align:center}
+  .dev .row{justify-content:center}
 }
-@media (max-width:520px){
-  .brand{font-size:.86rem}.brand small{font-size:.66rem}
+@media (max-width:560px){
+  .bn i{display:none}.bn b{font-size:1.02rem}
+  .bn span{flex-basis:100%;font-size:.68rem;color:var(--mu);font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+  .brand small{display:none}
+  .logo{width:36px;height:36px}
   .nav-in{padding:10px 12px}
   nav .btn,nav button{padding:9px 12px;font-size:.82rem}
   .glass{padding:15px}
-  .hero{padding-top:30px}
+  .hero{padding-top:28px}
+  .sub{margin-left:0}
+  .grid-2,.outrow{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:1fr}
+  .ring{width:84px;height:84px}
+  .ring b{width:66px;height:66px;font-size:1.4rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
@@ -253,317 +202,123 @@ footer{margin-top:auto;border-top:1px solid var(--bd);padding:22px 0;text-align:
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 
 <div class="topbar"><b>@Developer</b> Sahil Pathak <i>&bull;</i> 2026</div>
+
 <nav>
-  <div class="wrap nav-in" style="padding-left:16px;padding-right:16px">
-    <div class="brand"><span class="logo">SP</span><div class="bt"><div class="bn"><b>Sahil Pathak</b><i>|</i><span>Pro Utility &amp; OSINT Suite</span></div><small>Free &bull; Private &bull; 100% client-side</small></div></div>
+  <div class="nav-in">
+    <div class="brand">
+      <span class="logo">SP</span>
+      <div>
+        <div class="bn"><b>Sahil Pathak</b><i>|</i><span>Pro Utility &amp; OSINT Suite</span></div>
+        <small>Free &bull; Private &bull; 100% client-side</small>
+      </div>
+    </div>
     <button class="primary" type="button" data-contact>Contact / Hire</button>
   </div>
 </nav>
 
 <header class="wrap hero">
   <div class="badge">No uploads &bull; No API keys &bull; Runs in your browser</div>
-  <h1>Built by Sahil Pathak &mdash; <span>All-in-One Creator &amp; OSINT Toolkit</span></h1>
-  <p>Crop and compress images, grab YouTube thumbnails, run public DNS recon on any domain, and create QR codes and strong passwords &mdash; instantly.</p>
+  <h1>Built by Sahil Pathak &mdash; <span>YouTube Creator &amp; Background Tools</span></h1>
+  <p>Grab HD thumbnails, generate viral titles and hashtags, check your SEO, and remove photo backgrounds, all on your own device.</p>
   <div class="chips">
-    <a href="#t2">YouTube Tools</a><a href="#t3ai">Sahil AI</a><a href="#t3">OSINT Recon</a><a href="#t4">QR &amp; Password</a><a href="#t5">Background Remover</a><a href="#t6">Text Editor</a><a href="#t7">Dev Toolbox</a><a href="#t1">Image Cropper</a><a href="#about">Developer</a>
+    <a href="#youtube">YouTube Creator &amp; SEO</a><a href="#linkcheck">Link Checker</a><a href="#bgremove">Background Remover</a><a href="#about">Developer</a>
   </div>
 </header>
 
 <main class="wrap">
 
-<!-- TOOL 2 -->
-<section class="tool reveal" id="t2">
+<!-- 1. YOUTUBE CREATOR & SEO SUITE -->
+<section class="tool reveal" id="youtube">
   <div class="glass">
-    <h2 class="th"><span class="num">1</span> YouTube Hashtag, Thumbnail &amp; Video Info Extractor</h2>
-    <p class="sub">Paste any YouTube link (watch, youtu.be, shorts, embed, live) to see the hashtags and keywords it uses and download its HD thumbnail.</p>
+    <h2 class="th"><span class="num">1</span> YouTube Creator &amp; SEO Suite</h2>
+    <p class="sub">HD thumbnails, viral title and hashtag ideas, and an SEO checker for your video.</p>
+    <div class="seg" id="ytTabs" role="tablist">
+      <button type="button" class="on" data-p="thumb">HD Thumbnails</button>
+      <button type="button" data-p="gen">Titles &amp; Hashtags</button>
+      <button type="button" data-p="seo">SEO &amp; Tags</button>
+    </div>
+
+    <div class="ypane" id="yp-thumb">
+      <h3 class="yh">HD Thumbnail Downloader</h3>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="ytIn" placeholder="https://youtu.be/dQw4w9WgXcQ" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="primary" type="button" id="ytGo">Get Thumbnails</button>
+      </div>
+      <div class="st" id="ytSt"></div>
+      <div id="ytOut"></div>
+    </div>
+
+    <div class="ypane" id="yp-gen" hidden>
+      <h3 class="yh">Viral Title &amp; Hashtag Generator</h3>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="gnTopic" maxlength="60" placeholder="Your video topic, e.g. python basics" autocomplete="off">
+        <button class="primary" type="button" id="gnGo">Generate</button>
+      </div>
+      <div class="st" id="gnSt"></div>
+      <div id="gnOut"></div>
+    </div>
+
+    <div class="ypane" id="yp-seo" hidden>
+      <h3 class="yh">YouTube SEO &amp; Tag Checker</h3>
+      <div class="fld"><label class="l" for="seTitle">Video title <span class="cnt" id="seTitleN">0/100</span></label>
+        <input type="text" id="seTitle" autocomplete="off" placeholder="Paste your video title"></div>
+      <div class="fld"><label class="l" for="seDesc">Description <span class="cnt" id="seDescN">0/5000</span></label>
+        <textarea id="seDesc" style="min-height:140px" placeholder="Paste your video description"></textarea></div>
+      <div class="fld"><label class="l" for="seKw">Main keyword (optional, auto-detected if empty)</label>
+        <input type="text" id="seKw" autocomplete="off" placeholder="e.g. lose weight"></div>
+      <button class="primary" type="button" id="seGo">Check SEO &amp; Generate Tags</button>
+      <div class="st" id="seSt"></div>
+      <div id="seOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. BACKGROUND REMOVER -->
+<!-- 2. LINK SAFETY CHECKER -->
+<section class="tool reveal" id="linkcheck">
+  <div class="glass">
+    <h2 class="th"><span class="num">2</span> Link Safety Checker</h2>
+    <p class="sub">Paste any link to check its format, domain and common phishing signs before you open it.</p>
     <div class="row" style="flex-wrap:nowrap">
-      <input type="text" id="ytIn" placeholder="https://youtu.be/dQw4w9WgXcQ" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button class="primary" type="button" id="ytGo">Extract</button>
+      <input type="text" id="lcIn" placeholder="https://example.com or a YouTube link" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="primary" type="button" id="lcGo">Check Link</button>
     </div>
-    <div class="st" id="ytSt"></div>
-    <div id="ytOut"></div>
+    <div class="st" id="lcSt" aria-live="polite"></div>
+    <div id="lcOut"></div>
+    <p class="info">This is a heuristic check, not a guarantee. It cannot scan a site's contents or malware database. Use VirusTotal or URLScan for a deeper scan.</p>
   </div>
 </section>
 
-<!-- FREE AI -->
-<section class="tool reveal" id="t3ai">
+<section class="tool reveal" id="bgremove">
   <div class="glass">
-    <h2 class="th"><span class="num">2</span> Welcome to Sahil AI</h2>
-    <p class="sub">Your free assistant for YouTube viral tips, titles, hooks, hashtags and maths problems.</p>
-    <div class="pill"><i></i> Online &bull; Free &bull; English / Hindi / Hinglish</div>
-    <div class="chips" id="aiChips">
-      <button type="button" class="sm" data-q="Give me 10 proven tips to make my YouTube video go viral">Viral tips</button>
-      <button type="button" class="sm" data-q="Write 5 catchy YouTube title ideas for a cooking video, with a hook for each">Title ideas</button>
-      <button type="button" class="sm" data-q="How do I get my first 1000 subscribers fast?">First 1000 subs</button>
-      <button type="button" class="sm" data-q="Solve step by step: 2x + 5 = 17">Solve 2x+5=17</button>
-      <button type="button" class="sm" data-q="(12+8)*3^2/4">Calculator</button>
-    </div>
-    <div class="ailog" id="aiLog" aria-live="polite"></div>
-    <div class="row" style="flex-wrap:nowrap;align-items:flex-end">
-      <textarea id="aiIn" rows="2" placeholder="Ask Sahil AI anything..."></textarea>
-      <button class="primary" type="button" id="aiSend">Ask</button>
-    </div>
-    <div class="info">Answers come from a free third-party AI service (Pollinations.ai), so your question is sent to it. Do not share personal data, and double-check important maths.</div>
-  </div>
-</section>
-
-<!-- TOOL 3 -->
-<section class="tool reveal" id="t3">
-  <div class="glass">
-    <h2 class="th"><span class="num">3</span> Public Domain &amp; OSINT Recon Lookup</h2>
-    <p class="sub">Live public DNS records via Google DNS-over-HTTPS, plus one-click passive research links. Use on domains you are permitted to research.</p>
-    <div class="row" style="flex-wrap:nowrap">
-      <input type="text" id="dnIn" placeholder="github.com" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button class="primary" type="button" id="dnGo">Lookup</button>
-    </div>
-    <div class="st" id="dnSt"></div>
-    <div id="dnOut"></div>
-    <div id="osOut"></div>
-  </div>
-</section>
-
-<!-- TOOL 4 -->
-<section class="tool reveal" id="t4">
-  <div class="grid-eq">
-    <div class="glass">
-      <h2 class="th"><span class="num">4</span> Instant QR Code Generator</h2>
-      <p class="sub">Links, text or a UPI payment ID. Download a crisp PNG.</p>
-      <div class="two">
-        <div class="fld"><label class="l" for="qrType">Type</label>
-          <select id="qrType"><option value="text">Link / Text</option><option value="upi">UPI ID (payment)</option></select></div>
-        <div class="fld"><label class="l" for="qrSize">Download size</label>
-          <select id="qrSize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></div>
-      </div>
-      <div class="fld" id="qrTextBox"><label class="l" for="qrText">Content</label><textarea id="qrText" placeholder="https://example.com or any text"></textarea></div>
-      <div id="qrUpiBox" hidden>
-        <div class="fld"><label class="l" for="upiId">UPI ID</label><input type="text" id="upiId" placeholder="name@bank" autocapitalize="off" spellcheck="false"></div>
-        <div class="two">
-          <div class="fld"><label class="l" for="upiName">Payee name (optional)</label><input type="text" id="upiName" placeholder="Sahil Pathak"></div>
-          <div class="fld"><label class="l" for="upiAmt">Amount &#8377; (optional)</label><input type="number" id="upiAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        </div>
-      </div>
-      <div class="two">
-        <div class="fld"><label class="l" for="qrEc">Error correction</label>
-          <select id="qrEc"><option value="L">Low (most data)</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div>
-        <div class="fld"><label class="l" for="qrFg">QR colour</label><input type="color" id="qrFg" value="#000000"></div>
-      </div>
-      <div class="row">
-        <button class="primary" type="button" id="qrGo">Generate QR</button>
-        <button type="button" id="qrDl" disabled>Download PNG</button>
-      </div>
-      <div class="st" id="qrSt"></div>
-      <div class="qrbox" id="qrBox" hidden><div class="qrframe"><canvas id="qrOut" width="10" height="10"></canvas></div></div>
-    </div>
-
-    <div class="glass">
-      <h2 class="th"><span class="num">&#9919;</span> Strong Password Generator</h2>
-      <p class="sub">Cryptographically secure randomness (Web Crypto).</p>
-      <div class="pwout">
-        <input type="text" id="pwOut" class="mono" readonly aria-label="Generated password">
-        <button type="button" id="pwCopy">Copy</button>
-      </div>
-      <div class="meter"><i id="pwBar"></i></div>
-      <div class="info" id="pwInfo"></div>
-      <div class="fld" style="margin-top:14px"><label class="l" for="pwLen">Length: <span id="pwLenV">20</span></label><input type="range" id="pwLen" min="8" max="64" value="20"></div>
-      <div class="opts">
-        <label class="chk"><input type="checkbox" id="pwU" checked> Uppercase A-Z</label>
-        <label class="chk"><input type="checkbox" id="pwL" checked> Lowercase a-z</label>
-        <label class="chk"><input type="checkbox" id="pwD" checked> Numbers 0-9</label>
-        <label class="chk"><input type="checkbox" id="pwS" checked> Symbols !@#$</label>
-        <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="pwA"> Avoid look-alike characters (I l 1 O 0 o)</label>
-      </div>
-      <button class="primary" type="button" id="pwGen">Generate New Password</button>
-      <div class="st" id="pwSt"></div>
-    </div>
-  </div>
-</section>
-
-<!-- BACKGROUND REMOVER -->
-<section class="tool reveal" id="t5">
-  <div class="glass">
-    <h2 class="th"><span class="num">5</span> Background Remover</h2>
-    <p class="sub">Cut the background out of any photo and download a transparent PNG. Runs in your browser; your photo is not uploaded to any server.</p>
-    <label class="drop" id="bgDrop" for="bgFile"><strong>Tap to choose a photo</strong><span>or drag &amp; drop here</span></label>
+    <h2 class="th"><span class="num">3</span> Background Remover</h2>
+    <p class="sub">Upload a photo and the background is removed automatically. Your photo stays on your device.</p>
+    <label class="drop" id="bgDrop" for="bgFile"><strong>Tap to choose a photo</strong><span>or drag &amp; drop here (JPG, PNG, WebP)</span></label>
     <input type="file" id="bgFile" accept="image/*" hidden>
-    <div class="ratios" id="bgModes">
-      <button type="button" class="on" data-m="ai">Smart AI (people &amp; objects)</button>
-      <button type="button" data-m="color">Colour pick (plain backgrounds)</button>
-    </div>
-    <div id="bgColorCtl" hidden>
-      <div class="fld"><label class="l" for="bgTol">Colour tolerance: <span id="bgTolV">40</span></label><input type="range" id="bgTol" min="5" max="150" value="40"></div>
-      <label class="chk"><input type="checkbox" id="bgContig" checked> Only remove the connected area (recommended)</label>
-      <div class="hint" style="margin:0 0 8px">Tap the background colour on the image below. Tap again to remove more areas.</div>
-    </div>
-    <div class="row">
-      <button class="primary" type="button" id="bgRun" disabled>Remove background</button>
-      <button type="button" id="bgReset" disabled>Reset</button>
-    </div>
-    <div class="st" id="bgSt"></div>
-    <div class="bgstage"><span class="none" id="bgEmpty">Your photo will appear here</span><canvas id="bgCanvas" hidden></canvas></div>
-    <div class="row" style="margin-top:12px;align-items:flex-end">
-      <div style="flex:1;min-width:150px"><label class="l" for="bgFill">Background</label>
-        <select id="bgFill"><option value="transparent">Transparent PNG</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="custom">Custom colour</option></select></div>
-      <div id="bgCustomWrap" hidden style="width:90px"><label class="l" for="bgCustom">Colour</label><input type="color" id="bgCustom" value="#6366f1"></div>
+    <div class="bgview"><span class="empty" id="bgEmpty">Your result will appear here</span><canvas id="bgCanvas" hidden></canvas></div>
+    <div class="st" id="bgSt" aria-live="polite"></div>
+    <div class="row" style="margin-top:12px;justify-content:center">
       <button class="primary" type="button" id="bgDl" disabled>Download PNG</button>
     </div>
-    <div class="info">Smart AI downloads a small model the first time (about 40 MB) and needs an internet connection.</div>
   </div>
 </section>
 
-<!-- TEXT EDITOR -->
-<section class="tool reveal" id="t6">
-  <div class="glass">
-    <h2 class="th"><span class="num">6</span> Text Editor &amp; Writing Tools</h2>
-    <p class="sub">Write, clean up and convert text. Your text is saved only on this device.</p>
-    <div class="tb" id="txBar">
-      <button type="button" class="sm" data-act="upper">UPPERCASE</button>
-      <button type="button" class="sm" data-act="lower">lowercase</button>
-      <button type="button" class="sm" data-act="title">Title Case</button>
-      <button type="button" class="sm" data-act="sentence">Sentence case</button>
-      <button type="button" class="sm" data-act="trim">Trim spaces</button>
-      <button type="button" class="sm" data-act="blank">Remove blank lines</button>
-      <button type="button" class="sm" data-act="dedupe">Remove duplicate lines</button>
-      <button type="button" class="sm" data-act="sort">Sort A-Z</button>
-      <button type="button" class="sm" data-act="reverse">Reverse lines</button>
-      <button type="button" class="sm" data-act="undo">Undo</button>
-    </div>
-    <textarea id="txArea" style="min-height:220px" placeholder="Type or paste your text here..."></textarea>
-    <div class="stats">
-      <div class="stat"><b id="stW">0</b><span>Words</span></div>
-      <div class="stat"><b id="stC">0</b><span>Characters</span></div>
-      <div class="stat"><b id="stN">0</b><span>No spaces</span></div>
-      <div class="stat"><b id="stL">0</b><span>Lines</span></div>
-      <div class="stat"><b id="stR">0 min</b><span>Reading</span></div>
-    </div>
-    <div class="two">
-      <div class="fld"><label class="l" for="txFind">Find</label><input type="text" id="txFind" autocomplete="off"></div>
-      <div class="fld"><label class="l" for="txRepl">Replace with</label><input type="text" id="txRepl" autocomplete="off"></div>
-    </div>
-    <label class="chk"><input type="checkbox" id="txCase"> Match case</label>
-    <div class="row">
-      <button type="button" id="txRep">Replace all</button>
-      <button type="button" id="txCopy">Copy</button>
-      <button class="primary" type="button" id="txDl">Download .txt</button>
-      <button type="button" id="txClear">Clear</button>
-    </div>
-  </div>
-</section>
-
-<!-- DEV TOOLBOX -->
-<section class="tool reveal" id="t7">
-  <div class="glass">
-    <h2 class="th"><span class="num">7</span> Developer Toolbox</h2>
-    <p class="sub">SHA-256 hash, Base64, URL encode / decode and a JSON formatter &amp; validator.</p>
-    <div class="ratios" id="dvTabs">
-      <button type="button" class="on" data-t="hash">SHA-256</button>
-      <button type="button" data-t="b64">Base64</button>
-      <button type="button" data-t="url">URL</button>
-      <button type="button" data-t="json">JSON</button>
-    </div>
-    <div class="grid-eq">
-      <div>
-        <label class="l" for="dvIn">Input</label>
-        <textarea id="dvIn" class="mono" style="min-height:150px" spellcheck="false" placeholder="Type or paste here..."></textarea>
-        <div class="row dg" data-for="hash" style="margin-top:10px"><span class="info">The hash updates as you type.</span></div>
-        <div class="row dg" data-for="b64" hidden style="margin-top:10px"><button class="primary" type="button" data-a="b64e">Encode</button><button type="button" data-a="b64d">Decode</button></div>
-        <div class="row dg" data-for="url" hidden style="margin-top:10px"><button class="primary" type="button" data-a="urle">Encode</button><button type="button" data-a="urld">Decode</button></div>
-        <div class="row dg" data-for="json" hidden style="margin-top:10px"><button class="primary" type="button" data-a="jb">Beautify</button><button type="button" data-a="jm">Minify</button><button type="button" data-a="jv">Validate</button></div>
-      </div>
-      <div>
-        <label class="l" for="dvOut">Output</label>
-        <textarea id="dvOut" class="mono" style="min-height:150px" readonly spellcheck="false" placeholder="Result appears here..."></textarea>
-        <div class="row" style="margin-top:10px">
-          <button type="button" id="dvCopy">Copy output</button>
-          <button type="button" id="dvUse">Use as input</button>
-          <button type="button" id="dvClear">Clear</button>
-        </div>
-      </div>
-    </div>
-    <div class="st" id="dvSt" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- TOOL 1 -->
-<section class="tool reveal" id="t1">
-  <div class="glass">
-    <h2 class="th"><span class="num">8</span> Pro Image Cropper, Resizer &amp; Compressor</h2>
-    <p class="sub">Upload a photo, crop, resize, compress and download. Your image never leaves your device.</p>
-    <div class="steps"><span><b>1</b> Upload</span><span><b>2</b> Crop &amp; adjust</span><span><b>3</b> Download</span></div>
-    <div class="grid2">
-      <div>
-        <label class="drop" id="drop" for="imgFile">
-          <strong>Tap to choose a photo</strong>
-          <span>or drag &amp; drop here (JPG, PNG, WebP, GIF, BMP)</span>
-        </label>
-        <input type="file" id="imgFile" accept="image/*" hidden>
-        <div class="stage" id="stage"><span class="none" id="stageEmpty">Your image will appear here</span><canvas id="cropCanvas" hidden></canvas></div>
-        <div class="hint">Drag inside the box to move it. Drag a corner to resize. Drag outside to draw a new box.</div>
-      </div>
-      <div>
-        <label class="l">Aspect ratio</label>
-        <div class="ratios" id="ratios">
-          <button type="button" data-r="free" class="on">Free Crop</button>
-          <button type="button" data-r="1">1:1 Square</button>
-          <button type="button" data-r="1.7777778">16:9 YouTube</button>
-          <button type="button" data-r="0.5625">9:16 Story</button>
-          <button type="button" data-r="1.3333333">4:3</button>
-          <button type="button" data-r="0.8">4:5</button>
-        </div>
-        <label class="l">Quick presets (sets crop + output size)</label>
-        <div class="ratios" id="presets">
-          <button type="button" class="pre" data-w="1080" data-h="1080" disabled>Insta Post</button>
-          <button type="button" class="pre" data-w="1080" data-h="1350" disabled>Insta Portrait</button>
-          <button type="button" class="pre" data-w="1080" data-h="1920" disabled>Story / Reel</button>
-          <button type="button" class="pre" data-w="1280" data-h="720" disabled>YT Thumbnail</button>
-          <button type="button" class="pre" data-w="1920" data-h="1080" disabled>Full HD</button>
-        </div>
-        <label class="l">Rotate &amp; flip</label>
-        <div class="ratios">
-          <button type="button" class="tfb" id="rotL" disabled>&#10226; Rotate left</button>
-          <button type="button" class="tfb" id="rotR" disabled>&#10227; Rotate right</button>
-          <button type="button" class="tfb" id="flipH" disabled>&#8596; Flip</button>
-          <button type="button" class="tfb" id="flipV" disabled>&#8597; Mirror</button>
-        </div>
-        <div class="two">
-          <div class="fld"><label class="l" for="outW">Width (px)</label><input type="number" id="outW" min="1" max="8192" inputmode="numeric" disabled></div>
-          <div class="fld"><label class="l" for="outH">Height (px)</label><input type="number" id="outH" min="1" max="8192" inputmode="numeric" disabled></div>
-        </div>
-        <label class="chk"><input type="checkbox" id="lock" checked> Lock aspect ratio when resizing</label>
-        <div class="two">
-          <div class="fld"><label class="l" for="fmt">Format</label>
-            <select id="fmt" disabled><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG (lossless)</option></select></div>
-          <div class="fld"><label class="l" for="qual">Quality: <span id="qv">85</span>%</label><input type="range" id="qual" min="10" max="100" value="85" disabled></div>
-        </div>
-        <div class="fld"><label class="l" for="tgtKb">Max file size in KB (optional, auto-compress)</label><input type="number" id="tgtKb" min="10" step="10" inputmode="numeric" placeholder="e.g. 200 - leave empty for none" disabled></div>
-        <div class="pvbox"><canvas id="pv" width="10" height="10"></canvas><div class="info" id="pvInfo">Live preview appears after you upload.</div></div>
-        <div class="row">
-          <button class="primary" type="button" id="dlImg" disabled>Download Cropped Image</button>
-          <button type="button" id="resetCrop" disabled>Reset crop</button>
-        </div>
-        <div class="st" id="imgSt"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- PROFILE -->
+<!-- 3. DEVELOPER INTRO -->
 <section class="tool reveal" id="about">
-  <div class="glass profile">
+  <div class="glass dev">
     <div class="avatar" aria-hidden="true">SP</div>
     <div>
+      <div class="eyebrow">Developer</div>
       <h3>Sahil Pathak</h3>
       <div class="role">Full-Stack &amp; Utility Tool Developer</div>
-      <p style="color:var(--mu);font-size:.95rem">I build fast, privacy-first web apps and utility tools that run entirely in the browser. Open for custom tool development, white-label versions of this suite, and freelance full-stack projects.</p>
-      <div class="tags"><span class="tag">HTML5 / CSS3</span><span class="tag">JavaScript</span><span class="tag">Canvas API</span><span class="tag">Web Crypto</span><span class="tag">OSINT Tooling</span><span class="tag">UI / UX</span></div>
+      <p class="bio">I build fast, privacy-first web tools that run entirely in your browser. Need a custom tool, a white-label version of this suite, or a full-stack project? Let's talk.</p>
       <div class="row">
-        <a class="btn" href="mailto:sppathakji123@gmail.com">&#9993; sppathakji123@gmail.com</a>
+        <a class="btn" href="mailto:sppathakji123@gmail.com">Email sppathakji123@gmail.com</a>
         <button class="primary" type="button" data-contact>Contact / Hire</button>
       </div>
     </div>
   </div>
 </section>
-
 
 </main>
 
@@ -583,7 +338,7 @@ footer{margin-top:auto;border-top:1px solid var(--bd);padding:22px 0;text-align:
     <div class="confirm" id="cc">
       <div class="check">&#10003;</div>
       <h3>Email draft opened</h3>
-      <p style="color:var(--mu);margin-top:6px">Your email app now has a pre-filled message to Sahil. Press send there to finish. If nothing opened, write to <a href="mailto:sppathakji123@gmail.com">sppathakji123@gmail.com</a>.</p>
+      <p style="color:var(--mu);margin-top:6px">Your email app has a pre-filled message to Sahil. Press send there to finish. If nothing opened, write to <a href="mailto:sppathakji123@gmail.com" style="color:var(--a)">sppathakji123@gmail.com</a>.</p>
       <button type="button" id="cd" style="margin-top:14px">Close</button>
     </div>
   </div>
@@ -596,7 +351,7 @@ footer{margin-top:auto;border-top:1px solid var(--bd);padding:22px 0;text-align:
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-/* ---------- helpers ---------- */
+/* ---------- shared helpers ---------- */
 let toastT;
 function toast(msg,type){
   const t=$('toast');t.textContent=msg;t.className='show '+(type||'');
@@ -615,14 +370,25 @@ function copyText(text,okMsg){
   };
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
 }
+// Saves a Blob. Inside the Android app it goes through the native bridge; in a browser it is a normal download.
 function downloadBlob(blob,name){
+  if(window.SahilSave&&typeof window.SahilSave.save==='function'){
+    const fr=new FileReader();
+    fr.onload=()=>{try{window.SahilSave.save(name,fr.result)}catch(e){toast('Could not save the file.','er')}};
+    fr.onerror=()=>toast('Could not read the file.','er');
+    fr.readAsDataURL(blob);
+    return;
+  }
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
-function fmtBytes(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
+function fetchTO(url,ms){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+  return fetch(url,{signal:ctl.signal}).finally(()=>clearTimeout(t));
+}
 
-/* ---------- scroll reveal ---------- */
+/* scroll reveal */
 const rv=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
@@ -630,255 +396,158 @@ if('IntersectionObserver' in window){
 }else rv.forEach(e=>e.classList.add('in'));
 
 /* =====================================================
-   TOOL 1: IMAGE CROPPER
+   YOUTUBE: PURE LOGIC (titles, hashtags, SEO)
 ===================================================== */
-const cv=$('cropCanvas'),cx=cv.getContext('2d');
-const wIn=$('outW'),hIn=$('outH'),lockEl=$('lock'),fmtEl=$('fmt'),qualEl=$('qual');
-let img=null,imgW=0,imgH=0,srcUrl=null,fileBase='image';
-let orig=null,origBytes=0,tf={rot:0,fh:false,fv:false};
-let scale=1,dispW=0,dispH=0;
-let crop={x:0,y:0,w:0,h:0},ratio=null,drag=null;
-let outW=0,outH=0,userSized=false,pvTimer=null,pvSeq=0;
-const HANDLE=16,MIN=8;
-
-function enableImgUI(on){
-  [wIn,hIn,fmtEl,$('dlImg'),$('resetCrop'),$('tgtKb')].forEach(e=>e.disabled=!on);
-  document.querySelectorAll('.pre,.tfb').forEach(b=>b.disabled=!on);
-  qualEl.disabled=!on||fmtEl.value==='image/png';
+// PURE-START
+const STOP=new Set(('a an the and or but if of in on at to for from with by as is are was were be been being this that these those it its i you your my me we our they them he she his her not no so do does did how what why when which who can will just than then too very about into over after before up down out off more most some any all each other such only own same also get got make made use using vs ka ki ke ko se me mein hai hain aur ya ek yeh ye wo woh kya kaise kyun par pe').split(' '));
+const yr=new Date().getFullYear();
+function cleanTopic(s){
+  return s.trim().replace(/\s+/g,' ').split(' ').map(w=>w===w.toLowerCase()?w.charAt(0).toUpperCase()+w.slice(1):w).join(' ');
 }
-function layout(){
-  if(!img)return;
-  const avail=Math.max(120,Math.min(460,$('stage').clientWidth-18));
-  const maxH=Math.min(window.innerHeight*.4,300);
-  scale=Math.min(avail/imgW,maxH/imgH,1);
-  dispW=Math.max(1,Math.round(imgW*scale));dispH=Math.max(1,Math.round(imgH*scale));
-  const dpr=window.devicePixelRatio||1;
-  cv.style.width=dispW+'px';cv.style.height=dispH+'px';
-  cv.width=Math.round(dispW*dpr);cv.height=Math.round(dispH*dpr);
-  cx.setTransform(dpr,0,0,dpr,0,0);
-  draw();
+const TITLE_TPL=[
+  'How to {T} (Step-by-Step Guide for Beginners)',
+  '{N} {T} Mistakes You Must Avoid in {Y}',
+  'I Tried {T} for 30 Days - Here Is What Happened',
+  'The Truth About {T} Nobody Tells You',
+  '{T} in 10 Minutes: Complete Beginner Guide',
+  'Stop Doing {T} Wrong! Do This Instead',
+  '{T} Secrets That Actually Work in {Y}',
+  'Top {N} {T} Tips You Need to Know',
+  '{T} Explained Simply (Anyone Can Do It)',
+  'Why Your {T} Is Not Working (And How to Fix It)',
+  '{T}: The Ultimate Guide ({Y})',
+  'Watch This Before You Start {T}',
+  '{T} for Beginners: Start Here',
+  '{N} Powerful {T} Hacks That Save Hours',
+  'Is {T} Worth It? My Honest Review',
+  '{T} Made Easy: Zero to Hero in One Video',
+  'Nobody Talks About This {T} Trick',
+  'Best {T} Ideas You Can Try Today',
+  'The Only {T} Video You Will Ever Need',
+  'How I Mastered {T} Fast (And You Can Too)'
+];
+function genTitles(topic){
+  const T=cleanTopic(topic),nums=[3,5,7,9,10];
+  const pool=TITLE_TPL.map(t=>t.replace(/\{T\}/g,T).replace(/\{Y\}/g,String(yr)).replace(/\{N\}/g,String(nums[Math.floor(Math.random()*nums.length)]))).filter(t=>t.length<=100);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=pool[i];pool[i]=pool[j];pool[j]=x}
+  return pool.slice(0,8);
 }
-function draw(){
-  if(!img)return;
-  cx.clearRect(0,0,dispW,dispH);
-  cx.drawImage(img,0,0,dispW,dispH);
-  const rx=crop.x*scale,ry=crop.y*scale,rw=crop.w*scale,rh=crop.h*scale;
-  cx.fillStyle='rgba(5,8,20,.62)';
-  cx.fillRect(0,0,dispW,ry);cx.fillRect(0,ry+rh,dispW,dispH-ry-rh);
-  cx.fillRect(0,ry,rx,rh);cx.fillRect(rx+rw,ry,dispW-rx-rw,rh);
-  cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1;cx.beginPath();
-  for(let i=1;i<3;i++){
-    cx.moveTo(rx+rw*i/3,ry);cx.lineTo(rx+rw*i/3,ry+rh);
-    cx.moveTo(rx,ry+rh*i/3);cx.lineTo(rx+rw,ry+rh*i/3);
-  }
-  cx.stroke();
-  cx.strokeStyle='#5eead4';cx.lineWidth=2;cx.strokeRect(rx,ry,rw,rh);
-  cx.fillStyle='#5eead4';
-  [[rx,ry],[rx+rw,ry],[rx,ry+rh],[rx+rw,ry+rh]].forEach(p=>{cx.fillRect(p[0]-6,p[1]-6,12,12)});
-}
-function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
-function corners(){return[[crop.x,crop.y],[crop.x+crop.w,crop.y],[crop.x,crop.y+crop.h],[crop.x+crop.w,crop.y+crop.h]]}
-function fromAnchor(ax,ay,px,py){
-  px=clamp(px,0,imgW);py=clamp(py,0,imgH);
-  const dx=px>=ax?1:-1,dy=py>=ay?1:-1;
-  const maxW=dx>0?imgW-ax:ax,maxH=dy>0?imgH-ay:ay;
-  let w=Math.abs(px-ax),hh=Math.abs(py-ay);
-  if(ratio){
-    w=Math.max(w,hh*ratio);
-    w=Math.min(w,maxW,maxH*ratio);hh=w/ratio;
-  }else{w=Math.min(w,maxW);hh=Math.min(hh,maxH)}
-  if(w<MIN||hh<MIN)return;
-  crop={x:dx>0?ax:ax-w,y:dy>0?ay:ay-hh,w:w,h:hh};
-}
-cv.addEventListener('pointerdown',e=>{
-  if(!img)return;
-  e.preventDefault();
-  const p=pos(e),tol=HANDLE/scale,cs=corners();
-  for(let i=0;i<4;i++){
-    if(Math.hypot(p.x-cs[i][0],p.y-cs[i][1])<tol){
-      const o=cs[3-i];drag={mode:'resize',ax:o[0],ay:o[1]};break;
-    }
-  }
-  if(!drag){
-    if(p.x>=crop.x&&p.x<=crop.x+crop.w&&p.y>=crop.y&&p.y<=crop.y+crop.h)drag={mode:'move',ox:p.x-crop.x,oy:p.y-crop.y};
-    else drag={mode:'resize',ax:clamp(p.x,0,imgW),ay:clamp(p.y,0,imgH)};
-  }
-  try{cv.setPointerCapture(e.pointerId)}catch(_){}
-});
-cv.addEventListener('pointermove',e=>{
-  if(!img)return;
-  const p=pos(e);
-  if(!drag){
-    const tol=HANDLE/scale;let cur='crosshair';
-    corners().forEach((c,i)=>{if(Math.hypot(p.x-c[0],p.y-c[1])<tol)cur=(i===0||i===3)?'nwse-resize':'nesw-resize'});
-    if(cur==='crosshair'&&p.x>=crop.x&&p.x<=crop.x+crop.w&&p.y>=crop.y&&p.y<=crop.y+crop.h)cur='move';
-    cv.style.cursor=cur;return;
-  }
-  e.preventDefault();
-  if(drag.mode==='move'){
-    crop.x=clamp(p.x-drag.ox,0,imgW-crop.w);crop.y=clamp(p.y-drag.oy,0,imgH-crop.h);
-  }else fromAnchor(drag.ax,drag.ay,p.x,p.y);
-  draw();syncOut();
-});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drag=null}));
-
-function fitRatio(r){
-  let cw=imgW*.9,ch=cw/r;
-  if(ch>imgH*.9){ch=imgH*.9;cw=ch*r}
-  crop={x:(imgW-cw)/2,y:(imgH-ch)/2,w:cw,h:ch};
-}
-function defaultCrop(){
-  if(ratio)fitRatio(ratio);
-  else crop={x:imgW*.05,y:imgH*.05,w:imgW*.9,h:imgH*.9};
-}
-function syncOut(){
-  if(userSized){if(lockEl.checked)outH=Math.max(1,Math.round(outW*crop.h/crop.w))}
-  else{outW=Math.max(1,Math.round(crop.w));outH=Math.max(1,Math.round(crop.h))}
-  wIn.value=outW;hIn.value=outH;schedulePreview();
-}
-$('ratios').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  [...$('ratios').children].forEach(x=>x.classList.toggle('on',x===b));
-  ratio=b.dataset.r==='free'?null:parseFloat(b.dataset.r);
-  if(!img)return;
-  if(ratio)fitRatio(ratio);
-  userSized=false;draw();syncOut();
-});
-wIn.addEventListener('input',()=>{
-  const v=parseInt(wIn.value,10);if(!v||v<1)return;
-  outW=clamp(v,1,8192);userSized=true;
-  if(lockEl.checked){outH=Math.max(1,Math.round(outW*crop.h/crop.w));hIn.value=outH}
-  schedulePreview();
-});
-hIn.addEventListener('input',()=>{
-  const v=parseInt(hIn.value,10);if(!v||v<1)return;
-  outH=clamp(v,1,8192);userSized=true;
-  if(lockEl.checked){outW=Math.max(1,Math.round(outH*crop.w/crop.h));wIn.value=outW}
-  schedulePreview();
-});
-lockEl.addEventListener('change',()=>{if(img&&lockEl.checked&&userSized){outH=Math.max(1,Math.round(outW*crop.h/crop.w));hIn.value=outH;schedulePreview()}});
-qualEl.addEventListener('input',()=>{$('qv').textContent=qualEl.value;schedulePreview()});
-fmtEl.addEventListener('change',()=>{qualEl.disabled=fmtEl.value==='image/png';schedulePreview()});
-$('resetCrop').addEventListener('click',()=>{if(!img)return;userSized=false;defaultCrop();draw();syncOut()});
-
-function renderOut(){
-  let W=outW,H=outH;
-  if(W*H>16e6){const k=Math.sqrt(16e6/(W*H));W=Math.max(1,Math.floor(W*k));H=Math.max(1,Math.floor(H*k))}
-  const c=document.createElement('canvas');c.width=W;c.height=H;
-  const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-  if(fmtEl.value!=='image/png'){g.fillStyle='#fff';g.fillRect(0,0,W,H)}
-  const sx=Math.floor(crop.x),sy=Math.floor(crop.y);
-  const sw=Math.max(1,Math.min(Math.round(crop.w),imgW-sx)),sh=Math.max(1,Math.min(Math.round(crop.h),imgH-sy));
-  g.drawImage(img,sx,sy,sw,sh,0,0,W,H);
-  return c;
-}
-function schedulePreview(){clearTimeout(pvTimer);pvTimer=setTimeout(updatePreview,160)}
-function updatePreview(){
-  if(!img)return;
-  const seq=++pvSeq;
-  const c=renderOut();
-  const pv=$('pv'),pw=Math.min(360,c.width);
-  pv.width=pw;pv.height=Math.max(1,Math.round(c.height*pw/c.width));
-  const g=pv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,pv.width,pv.height);
-  const q=qualEl.value/100;
-  c.toBlob(b=>{
-    if(seq!==pvSeq||!b)return;
-    const name={'image/jpeg':'JPEG','image/png':'PNG','image/webp':'WebP'}[b.type]||'PNG';
-    let cmp='';
-    if(origBytes>0){const d=Math.round((1-b.size/origBytes)*100);cmp=' | Original '+fmtBytes(origBytes)+(d>0?' -> saved '+d+'%':' -> '+Math.abs(d)+'% larger')}
-    $('pvInfo').textContent='Output '+c.width+' x '+c.height+' px - '+name+' - approx. '+fmtBytes(b.size)+cmp;
-  },fmtEl.value,q);
-}
-$('dlImg').addEventListener('click',()=>{
-  if(!img)return;
-  if(parseInt($('tgtKb').value,10)>0&&fmtEl.value!=='image/png'){downloadTarget();return}
-  const c=renderOut();
-  c.toBlob(b=>{
-    if(!b){setSt($('imgSt'),'Could not create the image. Try a smaller size.','er');return}
-    const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[b.type]||'png';
-    downloadBlob(b,fileBase+'-cropped.'+ext);
-    setSt($('imgSt'),'Downloaded '+c.width+' x '+c.height+' px ('+fmtBytes(b.size)+').','ok');
-  },fmtEl.value,qualEl.value/100);
-});
-const blobOf=(c,q)=>new Promise(r=>c.toBlob(r,fmtEl.value,q));
-async function downloadTarget(){
-  const target=parseInt($('tgtKb').value,10)*1024,st=$('imgSt');
-  setSt(st,'Compressing to your target size...');
-  let c=renderOut(),best=null;
-  for(let pass=0;pass<5&&!best;pass++){
-    const top=await blobOf(c,qualEl.value/100);
-    if(top&&top.size<=target){best=top;break}
-    let lo=.05,hi=qualEl.value/100;
-    for(let i=0;i<7;i++){
-      const mid=(lo+hi)/2,t=await blobOf(c,mid);
-      if(t&&t.size<=target){best=t;lo=mid}else hi=mid;
-    }
-    if(!best){
-      const k=document.createElement('canvas');
-      k.width=Math.max(1,Math.round(c.width*.8));k.height=Math.max(1,Math.round(c.height*.8));
-      k.getContext('2d').drawImage(c,0,0,k.width,k.height);c=k;
-    }
-  }
-  if(!best)best=await blobOf(c,.05);
-  if(!best){setSt(st,'Could not compress this image. Try a different format.','er');return}
-  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[best.type]||'jpg';
-  downloadBlob(best,fileBase+'-compressed.'+ext);
-  const ok=best.size<=target;
-  setSt(st,'Downloaded '+c.width+' x '+c.height+' px, '+fmtBytes(best.size)+(ok?' (within your limit).':' (could not reach the limit).'),ok?'ok':'er');
-}
-function buildSource(){
-  let sw=orig.naturalWidth,sh=orig.naturalHeight;
-  const k=Math.min(1,Math.sqrt(16e6/(sw*sh))),odd=tf.rot%180!==0;
-  const dw=Math.max(1,Math.round(sw*k)),dh=Math.max(1,Math.round(sh*k));
-  const c=document.createElement('canvas');c.width=odd?dh:dw;c.height=odd?dw:dh;
-  const g=c.getContext('2d');g.imageSmoothingQuality='high';
-  g.translate(c.width/2,c.height/2);
-  g.scale(tf.fh?-1:1,tf.fv?-1:1);
-  g.rotate(tf.rot*Math.PI/180);
-  g.drawImage(orig,-dw/2,-dh/2,dw,dh);
-  img=c;imgW=c.width;imgH=c.height;
-}
-function tfDo(fn){
-  if(!orig)return;
-  fn();buildSource();userSized=false;defaultCrop();layout();syncOut();
-}
-$('rotL').addEventListener('click',()=>tfDo(()=>{tf.rot=(tf.rot+270)%360}));
-$('rotR').addEventListener('click',()=>tfDo(()=>{tf.rot=(tf.rot+90)%360}));
-$('flipH').addEventListener('click',()=>tfDo(()=>{tf.fh=!tf.fh}));
-$('flipV').addEventListener('click',()=>tfDo(()=>{tf.fv=!tf.fv}));
-document.querySelectorAll('.pre').forEach(b=>b.addEventListener('click',()=>{
-  if(!img)return;
-  const W=+b.dataset.w,H=+b.dataset.h;
-  ratio=W/H;
-  [...$('ratios').children].forEach(x=>x.classList.toggle('on',x.dataset.r!=='free'&&Math.abs(parseFloat(x.dataset.r)-ratio)<.001));
-  fitRatio(ratio);outW=W;outH=H;userSized=true;wIn.value=W;hIn.value=H;
-  draw();schedulePreview();toast('Preset applied: '+W+' x '+H,'ok');
-}));
-function loadFile(f){
-  if(!f)return;
-  if(!/^image\//.test(f.type)){toast('Please choose an image file.','er');return}
-  const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{
-    if(srcUrl)URL.revokeObjectURL(srcUrl);
-    srcUrl=url;orig=im;origBytes=f.size;tf={rot:0,fh:false,fv:false};buildSource();
-    fileBase=(f.name.replace(/\.[^.]+$/,'')||'image').replace(/[^\w\- ]+/g,'_');
-    userSized=false;$('stageEmpty').hidden=true;cv.hidden=false;
-    enableImgUI(true);defaultCrop();layout();syncOut();
-    setSt($('imgSt'),'Loaded '+imgW+' x '+imgH+' px ('+fmtBytes(f.size)+').','ok');
+function genHashtags(topic){
+  const words=topic.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu)||[];
+  const kw=words.filter(w=>!STOP.has(w)),use=kw.length?kw:words,base=use.join('');
+  let list=[];const seen=new Set();
+  const add=t=>{
+    t=String(t).replace(/[^\p{L}\p{N}\p{M}_]/gu,'');
+    if(!t||t.length>30)return;
+    const k=t.toLowerCase();if(seen.has(k))return;
+    seen.add(k);list.push('#'+t);
   };
-  im.onerror=()=>{URL.revokeObjectURL(url);toast('That image format is not supported by this browser.','er')};
-  im.src=url;
+  [base,base+'tips',base+'tutorial',base+'forbeginners','learn'+base,base+'guide',base+'tricks',base+'explained','best'+base,base+yr].forEach(add);
+  if(use.length>1)use.slice(0,3).forEach(w=>{if(w.length>2)add(w)});
+  list=list.slice(0,10);seen.clear();list.forEach(t=>seen.add(t.slice(1).toLowerCase()));
+  ['viral','trending','youtube','youtubeshorts','shorts','howto','tips','tutorial','explore','subscribe','contentcreator','learn','foryou','ytcreator','newvideo'].forEach(g=>{if(list.length<15)add(g)});
+  return list.slice(0,15);
 }
-$('imgFile').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
-const drop=$('drop');
-['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
-['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
-drop.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])});
-let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(layout,120)});
+function seoTokens(s){
+  return s.toLowerCase().replace(/https?:\/\/\S+|www\.\S+/gi,' ').match(/[\p{L}\p{N}\p{M}']+/gu)||[];
+}
+function countOcc(hay,needle){
+  if(!needle)return 0;
+  let n=0,i=0;hay=hay.toLowerCase();
+  while((i=hay.indexOf(needle,i))!==-1){n++;i+=needle.length}
+  return n;
+}
+const seoOk=w=>!STOP.has(w)&&w.length>2&&!/^\d+$/.test(w);
+function autoKeyword(title,desc){
+  const tt=seoTokens(title),dl=desc.toLowerCase(),bis=[];
+  for(let i=0;i<tt.length-1;i++)if(seoOk(tt[i])&&seoOk(tt[i+1]))bis.push(tt[i]+' '+tt[i+1]);
+  const inDesc=bis.find(b=>dl.includes(b));
+  if(inDesc)return inDesc;
+  if(bis.length)return bis[0];
+  return tt.filter(seoOk)[0]||'';
+}
+function seoTags(title,desc,kw){
+  const out=[],seen=new Set();let total=0;
+  const add=t=>{
+    t=String(t).toLowerCase().replace(/\s+/g,' ').trim();
+    if(!t||t.length<2||t.length>30||seen.has(t))return;
+    const nt=total+(out.length?1:0)+t.length;
+    if(nt>480||out.length>=30)return;
+    seen.add(t);out.push(t);total=nt;
+  };
+  if(kw){add(kw);add('how to '+kw);add(kw+' tutorial');add(kw+' for beginners');add('best '+kw);add(kw+' tips');add(kw+' '+yr)}
+  const tt=seoTokens(title),dt=seoTokens(desc);
+  const grams=toks=>{
+    const g=[];
+    for(let i=0;i<toks.length-1;i++){
+      if(seoOk(toks[i])&&seoOk(toks[i+1])){
+        g.push(toks[i]+' '+toks[i+1]);
+        if(i<toks.length-2&&seoOk(toks[i+2]))g.push(toks[i]+' '+toks[i+1]+' '+toks[i+2]);
+      }
+    }
+    return g;
+  };
+  const freq=arr=>{const f={};arr.forEach(x=>{f[x]=(f[x]||0)+1});return Object.keys(f).sort((a,b)=>f[b]-f[a])};
+  if(title.length<=30)add(title);
+  grams(tt).forEach(add);
+  tt.filter(seoOk).forEach(add);
+  freq(grams(dt)).slice(0,12).forEach(add);
+  freq(dt.filter(seoOk)).slice(0,14).forEach(add);
+  return {tags:out,chars:out.join(',').length};
+}
+function seoChecks(title,desc,kw){
+  const checks=[],tl=title.length,dl=desc.length,tLow=title.toLowerCase(),dLow=desc.toLowerCase();
+  const add=(label,status,pts,max,tip)=>checks.push({label:label,status:status,pts:pts,max:max,tip:tip});
+  const hasKw=!!kw;
+  if(tl>100)add('Title length','f',0,15,tl+' characters. YouTube allows at most 100.');
+  else if(tl>=30&&tl<=70)add('Title length','p',15,15,tl+' characters. Ideal range (30-70).');
+  else add('Title length','w',8,15,tl+' characters. Aim for 30-70 so it is not cut off in search results.');
+  if(!hasKw)add('Main keyword in title','f',0,15,'No keyword found. Type a main keyword above.');
+  else if(tLow.includes(kw))add('Main keyword in title','p',15,15,'"'+kw+'" is in your title.');
+  else add('Main keyword in title','f',0,15,'Add "'+kw+'" to your title.');
+  const idx=hasKw?tLow.indexOf(kw):-1;
+  if(idx>=0&&idx<=35)add('Keyword near the start of the title','p',8,8,'The keyword appears early, which helps clicks and ranking.');
+  else if(idx>35)add('Keyword near the start of the title','w',4,8,'Move the keyword closer to the beginning of the title.');
+  else add('Keyword near the start of the title','f',0,8,'The keyword is not in the title.');
+  if(dl>=250)add('Description length','p',15,15,dl+' characters. Great depth.');
+  else if(dl>=100)add('Description length','w',8,15,dl+' characters. Aim for 250 or more.');
+  else add('Description length','f',0,15,dl+' characters. Write at least 250 to explain the video.');
+  if(hasKw&&dLow.slice(0,150).includes(kw))add('Keyword in first 150 characters of description','p',12,12,'Only the first lines show in search, so this is ideal.');
+  else if(hasKw&&dLow.includes(kw))add('Keyword in first 150 characters of description','w',6,12,'The keyword is in the description but not at the start. Move it up.');
+  else add('Keyword in first 150 characters of description','f',0,12,'Mention the keyword near the start of the description.');
+  const occ=countOcc(desc,kw);
+  if(occ>=2&&occ<=6)add('Keyword used in description','p',8,8,'Used '+occ+' times. Natural and effective.');
+  else if(occ===1)add('Keyword used in description','w',4,8,'Used once. Mention it 2-5 times naturally.');
+  else if(occ>6)add('Keyword used in description','w',4,8,'Used '+occ+' times. This may look like keyword stuffing.');
+  else add('Keyword used in description','f',0,8,'The keyword is missing from the description.');
+  const hc=(desc.match(/#[\p{L}\p{N}\p{M}_]+/gu)||[]).length;
+  if(hc>15)add('Hashtags in description','f',0,6,hc+' hashtags. YouTube ignores all hashtags if you use more than 15.');
+  else if(hc>=1)add('Hashtags in description','p',6,6,hc+' hashtag'+(hc===1?'':'s')+'. YouTube shows the first 3 above your title.');
+  else add('Hashtags in description','w',2,6,'Add 3-5 relevant hashtags.');
+  if(/\d|\b(how|best|ultimate|secrets?|guide|easy|new|free|top|tips|why|vs|review|tutorial|beginners?|complete|proven|fast|hacks?)\b/i.test(title))add('Number or power word in title','p',6,6,'Your title has a click-friendly element.');
+  else add('Number or power word in title','w',2,6,'Try a number or a word like "how", "best", "guide" or "secrets".');
+  const letters=title.replace(/[^\p{L}]/gu,''),upper=letters.replace(/[^\p{Lu}]/gu,'');
+  if(letters.length>8&&upper.length/letters.length>0.7)add('Title formatting','f',0,5,'Avoid writing the whole title in CAPITAL LETTERS.');
+  else if(/[!?]{2,}/.test(title)||(title.match(/!/g)||[]).length>2)add('Title formatting','w',2,5,'Too much punctuation can look spammy.');
+  else add('Title formatting','p',5,5,'Clean and readable.');
+  const ts=(desc.match(/^\s*\(?\d{1,2}:\d{2}(:\d{2})?/gm)||[]).length;
+  if(ts>=3)add('Chapters / timestamps','p',5,5,'Timestamps found. Chapters improve watch time.');
+  else if(ts>=1)add('Chapters / timestamps','w',2,5,'Add at least 3 timestamps (start with 0:00) to enable chapters.');
+  else add('Chapters / timestamps','w',0,5,'Optional: add timestamps like 0:00 Intro for chapters.');
+  if(/https?:\/\//i.test(desc)||/subscribe|like|comment|follow/i.test(desc))add('Link or call-to-action','p',5,5,'Your description guides viewers to act.');
+  else add('Link or call-to-action','w',1,5,'Add a link or ask viewers to subscribe and comment.');
+  const total=checks.reduce((a,c)=>a+c.pts,0);
+  return {checks:checks,total:Math.max(0,Math.min(100,Math.round(total)))};
+}
+// PURE-END
 
 /* =====================================================
-   TOOL 2: YOUTUBE
+   YOUTUBE: UI
 ===================================================== */
+const THUMBS=[
+  {k:'maxresdefault',n:'Max-Res HD',s:'1280 x 720'},
+  {k:'hqdefault',n:'Standard',s:'480 x 360'}
+];
 function ytId(s){
   s=(s||'').trim();if(!s)return null;
   if(/^[\w-]{11}$/.test(s))return s;
@@ -892,23 +561,16 @@ function ytId(s){
   }
   return id&&/^[\w-]{11}$/.test(id)?id:null;
 }
-const THUMBS=[
-  {k:'maxresdefault',n:'Max-Res HD',s:'1280 x 720'},
-  {k:'sddefault',n:'SD',s:'640 x 480'},
-  {k:'hqdefault',n:'HQ',s:'480 x 360'},
-  {k:'mqdefault',n:'Medium',s:'320 x 180'}
-];
 function thumbUrl(id,k){return'https://i.ytimg.com/vi/'+id+'/'+k+'.jpg'}
 async function dlThumb(id,k){
   const url=thumbUrl(id,k);
   try{
     const r=await fetch(url,{mode:'cors'});if(!r.ok)throw 0;
     downloadBlob(await r.blob(),id+'-'+k+'.jpg');toast('Thumbnail downloaded.','ok');
-  }catch(e){window.open(url,'_blank','noopener');toast('Opened in a new tab. Long-press or right-click to save.')}
-}
-function fetchTO(url,ms){
-  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
-  return fetch(url,{signal:ctl.signal}).finally(()=>clearTimeout(t));
+  }catch(e){
+    if(window.SahilSave&&typeof window.SahilSave.open==='function'){window.SahilSave.open(url);toast('Opened the thumbnail in your browser.')}
+    else{window.open(url,'_blank','noopener');toast('Opened in a new tab. Long-press or right-click to save.')}
+  }
 }
 function htmlToText(s){
   try{return new DOMParser().parseFromString(String(s||'').replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent||''}
@@ -931,9 +593,7 @@ async function fetchMeta(id){
 function tagBlock(label,list,emptyMsg,sep){
   const w=h('div');w.style.marginTop='14px';
   const hd=h('div','row');hd.append(h('b',null,label+(list.length?' ('+list.length+')':'')));
-  if(list.length){
-    const b=h('button','sm','Copy all');b.type='button';b.onclick=()=>copyText(list.join(sep||' '),'Copied '+list.length+' items.');hd.append(b);
-  }
+  if(list.length){const b=h('button','sm','Copy all');b.type='button';b.onclick=()=>copyText(list.join(sep||' '),'Copied '+list.length+' items.');hd.append(b)}
   w.append(hd);
   const c=h('div','tags');
   if(!list.length)c.append(h('span','none',emptyMsg));
@@ -942,13 +602,13 @@ function tagBlock(label,list,emptyMsg,sep){
 }
 async function loadMeta(id,titleEl,chEl,box){
   const m=await fetchMeta(id);
-  if(!m){titleEl.textContent='Video details are unavailable right now (the thumbnails below still work).';return}
+  if(!m){titleEl.textContent='Video details are unavailable right now (the thumbnails still work).';return}
   titleEl.textContent=m.title;chEl.textContent=m.channel?'Channel: '+m.channel:'';
   const seen=new Set(),tags=[];
-  ((m.title+'\n'+m.desc).match(/#[\p{L}\p{N}_]+/gu)||[]).forEach(t=>{const k=t.toLowerCase();if(!seen.has(k)){seen.add(k);tags.push(t)}});
+  ((m.title+'\n'+m.desc).match(/#[\p{L}\p{N}\p{M}_]+/gu)||[]).forEach(t=>{const k=t.toLowerCase();if(!seen.has(k)){seen.add(k);tags.push(t)}});
   box.append(tagBlock('Hashtags used in this video',tags,m.partial?'No hashtags in the title.':'No hashtags found in the title or description.',' '));
   if(m.tags&&m.tags.length)box.append(tagBlock('Hidden keywords / tags',m.tags,'',', '));
-  if(m.partial){const n=h('div','info','Only the title could be fetched right now, so hashtags are limited to the title. Try again in a minute for the full description and keywords.');n.style.marginTop='10px';box.append(n)}
+  if(m.partial){const n=h('div','info','Only the title could be fetched right now, so hashtags are limited. Try again in a minute for the full description and keywords.');n.style.marginTop='10px';box.append(n)}
 }
 function runYT(){
   const id=ytId($('ytIn').value),out=$('ytOut'),st=$('ytSt');
@@ -957,11 +617,10 @@ function runYT(){
   setSt(st,'Video ID extracted.','ok');
   const info=h('div','vinfo');
   const idRow=h('div','row');
-  const idEl=h('span','mono','Video ID: '+id);
   const cp=h('button','sm','Copy ID');cp.type='button';cp.onclick=()=>copyText(id,'Video ID copied.');
   const wa=h('a','btn sm','Open on YouTube');wa.href='https://www.youtube.com/watch?v='+id;wa.target='_blank';wa.rel='noopener noreferrer';
-  idRow.append(idEl,cp,wa);
-  const title=h('div','vt','Loading video details...');title.style.margin='8px 0 2px';
+  idRow.append(h('span','mono','Video ID: '+id),cp,wa);
+  const title=h('div','vt','Loading video details...');
   const ch=h('div','info','');
   info.append(idRow,title,ch);out.append(info);
   loadMeta(id,title,ch,info);
@@ -972,11 +631,11 @@ function runYT(){
     const tb=h('div','tb');
     tb.append(h('div','tt',t.n),h('div','ts',t.s+' px'));
     const r=h('div','row');
-    const d=h('button','primary sm',t.k==='maxresdefault'?'Download HD Thumbnail':'Download');d.type='button';
+    const d=h('button','primary sm',t.k==='maxresdefault'?'Download HD Thumbnail':'Download Standard');d.type='button';
     d.onclick=()=>dlThumb(id,t.k);
     const o=h('a','btn sm','Open');o.href=thumbUrl(id,t.k);o.target='_blank';o.rel='noopener noreferrer';
     r.append(d,o);tb.append(r);
-    im.onload=()=>{if(im.naturalWidth<=120&&t.k!=='mqdefault'){card.style.display='none'}};
+    im.onload=()=>{if(im.naturalWidth<=120&&t.k==='maxresdefault'){card.style.display='none';setSt(st,'This video has no Max-Res HD thumbnail. Use the Standard one.','er')}};
     im.onerror=()=>{card.style.display='none'};
     im.src=thumbUrl(id,t.k);
     card.append(im,tb);grid.append(card);
@@ -988,485 +647,286 @@ $('ytGo').addEventListener('click',runYT);
 $('ytIn').addEventListener('keydown',e=>{if(e.key==='Enter')runYT()});
 $('ytIn').addEventListener('paste',()=>setTimeout(runYT,40));
 
-/* =====================================================
-   TOOL 3: DNS + OSINT
-===================================================== */
-function cleanDomain(s){
-  s=(s||'').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//,'');
-  s=s.split(/[\/?#]/)[0].replace(/^.*@/,'').replace(/:\d+$/,'').replace(/\.$/,'');
-  if(!s)return null;
-  try{s=new URL('http://'+s).hostname}catch(e){return null}
-  if(!/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(s))return null;
-  return s;
-}
-const DTYPES=[['A',1],['AAAA',28],['CNAME',5],['MX',15],['NS',2],['TXT',16]];
-let dnsText='';
-async function runDNS(){
-  const d=cleanDomain($('dnIn').value),out=$('dnOut'),st=$('dnSt'),os=$('osOut');
-  out.textContent='';os.textContent='';dnsText='';
-  if(!d){setSt(st,'Enter a valid domain, for example github.com','er');return}
-  setSt(st,'Querying Google Public DNS for '+d+' ...');
-  $('dnGo').disabled=true;
-  const res=await Promise.all(DTYPES.map(t=>
-    fetch('https://dns.google/resolve?name='+encodeURIComponent(d)+'&type='+t[1])
-      .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-      .catch(e=>({err:e.message||'failed'}))
-  ));
-  $('dnGo').disabled=false;
-  if(res.every(r=>r.err)){setSt(st,'Could not reach dns.google ('+res[0].err+'). Check your connection or ad-blocker.','er');return}
-  if(res.find(r=>r.Status===3)){setSt(st,'NXDOMAIN: '+d+' does not exist in public DNS.','er')}
-  else setSt(st,'Results for '+d+' - Google Public DNS - '+new Date().toLocaleTimeString(),'ok');
-  const lines=['DNS records for '+d];
-  const grid=h('div','dns');
-  DTYPES.forEach((t,i)=>{
-    const r=res[i],ans=(r.Answer||[]).filter(a=>a.type===t[1]);
-    const card=h('div','dcard'),hd=h('h4',null,t[0]);
-    hd.append(h('span',null,r.err?'error':ans.length+' record'+(ans.length===1?'':'s')));
-    card.append(hd);
-    lines.push('','['+t[0]+']');
-    if(r.err){card.append(h('div','none','Query failed: '+r.err));lines.push('query failed')}
-    else if(!ans.length){card.append(h('div','none','No records'));lines.push('none')}
-    else ans.forEach(a=>{
-      const row=h('div','rec mono',a.data);row.append(h('small',null,'TTL '+a.ttl+'s'));card.append(row);
-      lines.push(a.data+'  (TTL '+a.ttl+')');
-    });
-    grid.append(card);
+function mkBtn(label,fn,cls){const b=h('button',cls||'sm',label);b.type='button';b.onclick=fn;return b}
+function runGen(){
+  const topic=$('gnTopic').value.trim(),out=$('gnOut'),st=$('gnSt');
+  out.textContent='';
+  if(!/[\p{L}\p{N}]/u.test(topic)){setSt(st,'Enter your video topic first, for example: python basics','er');return}
+  setSt(st,'');
+  const titles=genTitles(topic),tags=genHashtags(topic);
+  const th=h('div','gh2'),thb=h('div','row');
+  th.append(h('b',null,'8 Viral Title Ideas'));
+  thb.append(mkBtn('Regenerate',runGen),mkBtn('Copy All Titles',()=>copyText(titles.join('\n'),'All titles copied.'),'primary sm'));
+  th.append(thb);out.append(th);
+  titles.forEach(t=>{
+    const r=h('div','trow');
+    r.append(h('span','t',t),h('small',null,t.length+' chars'),mkBtn('Copy',()=>copyText(t,'Title copied.')));
+    out.append(r);
   });
-  dnsText=lines.join('\n');
-  const cr=h('div','row');cr.style.marginTop='12px';
-  const cb=h('button','sm','Copy results as text');cb.type='button';cb.onclick=()=>copyText(dnsText,'DNS results copied.');
-  cr.append(cb);
-  out.append(grid,cr);
-  renderOsint(d);
+  const hh=h('div','gh2');
+  hh.append(h('b',null,tags.length+' Trending Hashtags'),mkBtn('Copy All',()=>copyText(tags.join(' '),'All hashtags copied.'),'primary sm'));
+  out.append(hh);
+  const c=h('div','tags');
+  tags.forEach(t=>{const b=h('button','tag',t);b.type='button';b.title='Tap to copy';b.onclick=()=>copyText(t,'Copied '+t);c.append(b)});
+  out.append(c);
+  out.append(h('div','info','A mix of topic-based and popular evergreen tags. YouTube shows the first 3 above your title and ignores all hashtags if you use more than 15.'));
 }
-function renderOsint(d){
-  const e=encodeURIComponent(d),os=$('osOut');
-  const groups=[
-    ['WHOIS & Registration',[
-      ['WHOIS (who.is)','Registrar, dates, name servers','https://who.is/whois/'+e],
-      ['ICANN Lookup','Official registration data','https://lookup.icann.org/en/lookup?name='+e]]],
-    ['Archive & History',[
-      ['Wayback Machine','Archived snapshots over time','https://web.archive.org/web/*/'+e],
-      ['crt.sh Certificates','Subdomains from public TLS certs','https://crt.sh/?q=%25.'+e]]],
-    ['Search Dorks',[
-      ['site: indexed pages','Everything Google indexes','https://www.google.com/search?q='+encodeURIComponent('site:'+d)],
-      ['Public documents','site: + filetype:pdf','https://www.google.com/search?q='+encodeURIComponent('site:'+d+' filetype:pdf')],
-      ['Login pages','site: + inurl:login','https://www.google.com/search?q='+encodeURIComponent('site:'+d+' inurl:login')],
-      ['Mentions elsewhere','Pages that cite the domain','https://www.google.com/search?q='+encodeURIComponent('"'+d+'" -site:'+d)]]],
-    ['Infrastructure & Reputation',[
-      ['Shodan','Internet-facing hosts','https://www.shodan.io/search?query='+encodeURIComponent('hostname:'+d)],
-      ['VirusTotal','Reputation and detections','https://www.virustotal.com/gui/domain/'+e],
-      ['URLScan.io','Public scans of the site','https://urlscan.io/search/#'+e],
-      ['Security Headers','HTTP header grade','https://securityheaders.com/?q='+e+'&followRedirects=on']]]
-  ];
-  os.append(h('div','gh','Research links for '+d));
-  groups.forEach(g=>{
-    const t=h('div','info',g[0]);t.style.cssText='margin-top:12px;font-weight:700;color:var(--tx)';os.append(t);
-    const w=h('div','osint');
-    g[1].forEach(l=>{
-      const a=document.createElement('a');a.href=l[2];a.target='_blank';a.rel='noopener noreferrer';
-      a.append(h('b',null,l[0]),h('span',null,l[1]));w.append(a);
-    });
-    os.append(w);
+$('gnGo').addEventListener('click',runGen);
+$('gnTopic').addEventListener('keydown',e=>{if(e.key==='Enter')runGen()});
+
+function seCount(){
+  const t=$('seTitle').value.length,d=$('seDesc').value.length;
+  const a=$('seTitleN'),b=$('seDescN');
+  a.textContent=t+'/100';a.className='cnt '+(t>100?'bad':(t>=30&&t<=70)?'good':t?'warn':'');
+  b.textContent=d+'/5000';b.className='cnt '+(d>5000?'bad':d>=250?'good':d?'warn':'');
+}
+function runSeo(){
+  const st=$('seSt'),out=$('seOut');
+  out.textContent='';
+  const title=$('seTitle').value.trim().replace(/\s+/g,' '),desc=$('seDesc').value.trim();
+  if(!title){setSt(st,'Enter your video title first.','er');return}
+  setSt(st,'');
+  let kw=$('seKw').value.trim().toLowerCase().replace(/\s+/g,' '),auto=false;
+  if(!kw){kw=autoKeyword(title,desc);auto=true}
+  const r=seoChecks(title,desc,kw),tg=seoTags(title,desc,kw);
+  const lv=r.total<40?['Needs work','#fb7185']:r.total<60?['Fair','#fbbf24']:r.total<80?['Good','#a3e635']:['Excellent','#4ade80'];
+  const sc=h('div','score'),ring=h('div','ring');
+  ring.style.setProperty('--p',r.total);ring.style.setProperty('--rc',lv[1]);
+  ring.append(h('b',null,String(r.total)));
+  const sx=h('div');
+  const sl=h('div','sl',lv[0]+' - SEO score '+r.total+'/100');sl.style.color=lv[1];
+  sx.append(sl,h('div','info',kw?'Main keyword: "'+kw+'"'+(auto?' (auto-detected)':''):'No main keyword detected.'));
+  sc.append(ring,sx);out.append(sc);
+  r.checks.forEach(c=>{
+    const row=h('div','chk-i'),ic=h('i',c.status,c.status==='p'?'✓':c.status==='w'?'!':'✕');
+    const tx=h('div');tx.append(h('b',null,c.label+' ('+c.pts+'/'+c.max+')'),h('small',null,c.tip));
+    row.append(ic,tx);out.append(row);
   });
+  const th=h('div','gh2');
+  th.append(h('b',null,'Generated Video Tags ('+tg.tags.length+' tags, '+tg.chars+'/500 characters)'));
+  out.append(th);
+  const ta=document.createElement('textarea');
+  ta.readOnly=true;ta.value=tg.tags.join(', ');ta.style.minHeight='90px';ta.setAttribute('aria-label','Generated tags');
+  out.append(ta);
+  const rw=h('div','row');rw.style.marginTop='10px';
+  rw.append(mkBtn('Copy Tags',()=>copyText(ta.value,'Tags copied.'),'primary sm'));
+  out.append(rw);
+  if(!tg.tags.length)setSt(st,'Add a longer title or description to generate tags.','er');
 }
-$('dnGo').addEventListener('click',runDNS);
-$('dnIn').addEventListener('keydown',e=>{if(e.key==='Enter')runDNS()});
+$('seGo').addEventListener('click',runSeo);
+$('seTitle').addEventListener('input',seCount);
+$('seDesc').addEventListener('input',seCount);
+$('seTitle').addEventListener('keydown',e=>{if(e.key==='Enter')runSeo()});
+seCount();
+
+// YouTube tab switching
+$('ytTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  [...$('ytTabs').children].forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.ypane').forEach(p=>{p.hidden=p.id!=='yp-'+b.dataset.p});
+});
 
 /* =====================================================
-   TOOL 4: QR CODE
+   LINK SAFETY CHECKER
 ===================================================== */
-let qrLib=null;
-function loadScript(src){
-  return new Promise((res,rej)=>{
-    const s=document.createElement('script');s.src=src;s.async=true;
-    s.onload=res;s.onerror=()=>{s.remove();rej(new Error('load failed'))};
-    document.head.appendChild(s);
-  });
+// LC-START
+const LC_SHORT=['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','buff.ly','rebrand.ly','cutt.ly','shorturl.at','rb.gy','tiny.cc','lnkd.in'];
+const LC_TLD=['zip','mov','xyz','top','click','tk','gq','ml','cf','ga','loan','work','country','stream','download'];
+const LC_BRANDS={
+  paypal:['paypal.com'],
+  google:['google.com','google.co.in','gstatic.com','youtube.com','youtu.be','googleusercontent.com','googleapis.com'],
+  youtube:['youtube.com','youtu.be','ytimg.com','googlevideo.com'],
+  facebook:['facebook.com','fb.com','fbcdn.net'],
+  instagram:['instagram.com','cdninstagram.com'],
+  amazon:['amazon.com','amazon.in','amazon.co.uk'],
+  apple:['apple.com','icloud.com'],
+  microsoft:['microsoft.com','live.com','outlook.com','office.com'],
+  netflix:['netflix.com'],
+  whatsapp:['whatsapp.com','whatsapp.net'],
+  flipkart:['flipkart.com'],
+  github:['github.com'],
+  sbi:['sbi.co.in','onlinesbi.sbi'],
+  hdfc:['hdfcbank.com'],
+  icici:['icicibank.com']
+};
+const LC_KEYWORDS=['login','signin','verify','verification','secure','account','update','wallet','bonus','free-gift','prize','winner','reward','unlock'];
+function lcEndsWith(host,dom){return host===dom||host.endsWith('.'+dom)}
+function lcScore(checks){
+  let sc=100;
+  checks.forEach(c=>{if(c.st==='f')sc-=30;else if(c.st==='w')sc-=10});
+  return Math.max(0,sc);
 }
-function loadQR(){
-  if(window.QRCode)return Promise.resolve();
-  if(qrLib)return qrLib;
-  qrLib=loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js')
-    .catch(()=>loadScript('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'))
-    .then(()=>{if(!window.QRCode)throw new Error('missing')})
-    .catch(e=>{qrLib=null;throw e});
-  return qrLib;
-}
-loadQR().catch(()=>{});
-const qrType=$('qrType');
-qrType.addEventListener('change',()=>{
-  const u=qrType.value==='upi';$('qrUpiBox').hidden=!u;$('qrTextBox').hidden=u;
-});
-function qrPayload(){
-  if(qrType.value==='upi'){
-    const id=$('upiId').value.trim();
-    if(!/^[\w.\-]{2,}@[a-zA-Z][\w.\-]{1,}$/.test(id))return{err:'Enter a valid UPI ID like name@bank.'};
-    let p='upi://pay?pa='+encodeURIComponent(id);
-    const nm=$('upiName').value.trim(),am=parseFloat($('upiAmt').value);
-    if(nm)p+='&pn='+encodeURIComponent(nm);
-    if(am>0)p+='&am='+am.toFixed(2)+'&cu=INR';
-    return{text:p};
+function linkAnalyze(raw){
+  let s=String(raw||'').trim();
+  if(!s)return{error:'Paste a link first.'};
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)&&!/^(javascript|data|file|vbscript|mailto|tel):/i.test(s))s='https://'+s;
+  let u;try{u=new URL(s)}catch(e){return{error:'This does not look like a valid link.'}}
+  const checks=[],add=(label,st,tip)=>checks.push({label:label,st:st,tip:tip});
+  if(u.protocol==='https:')add('Secure connection (HTTPS)','p','The connection is encrypted.');
+  else if(u.protocol==='http:')add('Secure connection (HTTPS)','w','Plain HTTP. Data is not encrypted.');
+  else add('Link type','f','Unusual protocol "'+u.protocol+'". Do not open it.');
+  const host=u.hostname.toLowerCase();
+  if(!host){
+    add('Domain','f','No web domain found in this link.');
+    return{error:null,url:s,host:'',checks:checks,platform:null,extra:null};
   }
-  const t=$('qrText').value;
-  if(!t.trim())return{err:'Type a link or some text first.'};
-  return{text:t};
+  const labels=host.split('.').filter(Boolean);
+  const isIp=/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.indexOf('[')===0;
+  if(isIp)add('Domain','f','Uses an IP address instead of a domain name. Common in scams.');
+  else add('Domain format','p','Domain name looks normal.');
+  if(u.username||u.password)add('Hidden credentials','f','Contains a username or password part (@). A common trick to disguise the real site.');
+  if(host.indexOf('xn--')!==-1)add('Lookalike characters','w','Uses internationalised (punycode) characters. Check the spelling carefully.');
+  if(labels.length>4)add('Subdomains','w','Many subdomains ('+labels.length+' parts). Scam sites often do this.');
+  if(LC_SHORT.some(d=>lcEndsWith(host,d)))add('Shortened link','w','Hides the real destination. Expand it before you trust it.');
+  const tld=labels[labels.length-1]||'';
+  if(LC_TLD.indexOf(tld)!==-1)add('Domain extension','w','".'+tld+'" is often used for spam or scams.');
+  const hay=(host+u.pathname).toLowerCase();
+  const kws=LC_KEYWORDS.filter(k=>hay.indexOf(k)!==-1);
+  if(kws.length)add('Suspicious words','w','Contains words often used in phishing: '+kws.join(', ')+'.');
+  let fake=null;
+  Object.keys(LC_BRANDS).forEach(b=>{
+    if(fake)return;
+    const near=labels.some(l=>l===b||l.indexOf(b+'-')===0||l.slice(-(b.length+1))==='-'+b);
+    if(near&&!LC_BRANDS[b].some(d=>lcEndsWith(host,d)))fake=b;
+  });
+  if(fake)add('Lookalike brand','f','Looks like "'+fake+'" but is not its official domain ('+host+'). Likely fake.');
+  if(u.port&&u.port!=='443'&&u.port!=='80')add('Unusual port','w','Port '+u.port+' is not standard for websites.');
+  if(s.length>300)add('Link length','w','Very long link ('+s.length+' characters). Often used to hide things.');
+  const ext=(u.pathname.match(/\.([a-z0-9]{2,4})$/i)||[])[1];
+  if(ext&&/^(exe|apk|msi|scr|bat|cmd|zip|rar|dmg)$/i.test(ext))add('File download','w','Points to a '+ext.toUpperCase()+' file. Download only from sources you trust.');
+  let platform=null,extra=null;
+  if(lcEndsWith(host,'youtube.com')||host==='youtu.be'){platform='YouTube';const id=ytId(s);if(id)extra='Video ID: '+id}
+  else if(lcEndsWith(host,'instagram.com'))platform='Instagram';
+  else if(lcEndsWith(host,'facebook.com')||host==='fb.com')platform='Facebook';
+  if(platform)add('Platform','p','Recognised '+platform+' link'+(extra?' ('+extra+')':'')+'.');
+  return{error:null,url:u.href,host:host,checks:checks,platform:platform,extra:extra};
 }
-let qrReady=false;
-async function makeQR(){
-  const pl=qrPayload(),st=$('qrSt');
-  if(pl.err){setSt(st,pl.err,'er');return}
-  setSt(st,'Generating...');
-  try{await loadQR()}catch(e){setSt(st,'The QR library could not be loaded. Check your internet connection and try again.','er');return}
-  const size=parseInt($('qrSize').value,10);
-  const tmp=document.createElement('div');
-  try{
-    new QRCode(tmp,{
-      text:unescape(encodeURIComponent(pl.text)),width:size,height:size,
-      colorDark:$('qrFg').value,colorLight:'#ffffff',
-      correctLevel:QRCode.CorrectLevel[$('qrEc').value]
+function lcVerdict(score){
+  return score>=80?['Looks safe','#4ade80']:score>=50?['Be careful','#fbbf24']:['High risk','#fb7185'];
+}
+// LC-END
+function lcDnsCheck(host){
+  return fetchTO('https://dns.google/resolve?name='+encodeURIComponent(host)+'&type=A',8000)
+    .then(r=>{if(!r.ok)throw 0;return r.json()})
+    .then(d=>{
+      if(d.Status===3)return{label:'Domain exists (DNS)',st:'f',tip:'This domain does not exist in public DNS. The link may be fake or broken.'};
+      if(d.Answer&&d.Answer.some(a=>a.type===1))return{label:'Domain exists (DNS)',st:'p',tip:'The domain exists and points to a server.'};
+      return{label:'Domain exists (DNS)',st:'w',tip:'No address record found. The site may be parked or misconfigured.'};
+    })
+    .catch(()=>({label:'Domain exists (DNS)',st:'w',tip:'Could not check the domain right now.'}));
+}
+function runLC(){
+  const out=$('lcOut'),st=$('lcSt');
+  out.textContent='';
+  const r=linkAnalyze($('lcIn').value);
+  if(r.error){setSt(st,r.error,'er');return}
+  setSt(st,r.host?'Checking domain...':'');
+  const finish=dns=>{
+    const checks=r.checks.concat(dns?[dns]:[]);
+    const score=lcScore(checks),vd=lcVerdict(score);
+    out.textContent='';
+    setSt(st,r.host?'Check complete.':'',r.host?'ok':'');
+    const sc=h('div','score'),ring=h('div','ring');
+    ring.style.setProperty('--p',score);ring.style.setProperty('--rc',vd[1]);
+    ring.append(h('b',null,String(score)));
+    const sx=h('div');
+    const sl=h('div','sl',vd[0]);sl.style.color=vd[1];
+    sx.append(sl,h('div','info',r.host?'Domain: '+r.host:'No web domain found'));
+    if(r.platform)sx.append(h('div','info',r.platform+' link'+(r.extra?' - '+r.extra:'')));
+    sc.append(ring,sx);out.append(sc);
+    checks.forEach(c=>{
+      const row=h('div','chk-i'),ic=h('i',c.st,c.st==='p'?'✓':c.st==='w'?'!':'✕');
+      const tx=h('div');tx.append(h('b',null,c.label),h('small',null,c.tip));
+      row.append(ic,tx);out.append(row);
     });
-  }catch(e){setSt(st,'Text is too long for a QR code at this error-correction level. Shorten it or choose Low.','er');return}
-  const src=tmp.querySelector('canvas');
-  if(!src){setSt(st,'Your browser could not draw the QR code.','er');return}
-  const pad=Math.round(size*.07),out=$('qrOut');
-  out.width=size+pad*2;out.height=size+pad*2;
-  const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,out.width,out.height);
-  g.imageSmoothingEnabled=false;g.drawImage(src,pad,pad,size,size);
-  $('qrBox').hidden=false;$('qrDl').disabled=false;qrReady=true;
-  setSt(st,'QR code ready ('+out.width+' x '+out.height+' px). Scan-test it before printing.','ok');
+    const br=h('div','row');br.style.marginTop='12px';
+    br.append(mkBtn('Copy clean link',()=>copyText(r.url,'Link copied.')));
+    if(r.host){
+      const vt=h('a','btn sm','Full scan on VirusTotal');
+      vt.href='https://www.virustotal.com/gui/search/'+encodeURIComponent(r.url);vt.target='_blank';vt.rel='noopener noreferrer';
+      const us=h('a','btn sm','Scan on URLScan.io');
+      us.href='https://urlscan.io/search/#'+encodeURIComponent(r.host);us.target='_blank';us.rel='noopener noreferrer';
+      br.append(vt,us);
+    }
+    out.append(br);
+  };
+  if(!r.host){finish(null);return}
+  lcDnsCheck(r.host).then(finish);
 }
-$('qrGo').addEventListener('click',makeQR);
-$('qrDl').addEventListener('click',()=>{
-  if(!qrReady)return;
-  $('qrOut').toBlob(b=>{if(b){downloadBlob(b,'qr-code.png');toast('QR code downloaded.','ok')}else toast('Download failed.','er')},'image/png');
-});
+$('lcGo').addEventListener('click',runLC);
+$('lcIn').addEventListener('keydown',e=>{if(e.key==='Enter')runLC()});
 
 /* =====================================================
-   PASSWORD GENERATOR
+   BACKGROUND REMOVER (automatic)
 ===================================================== */
-const SETS={U:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',L:'abcdefghijklmnopqrstuvwxyz',D:'0123456789',S:'!@#$%^&*()-_=+[]{};:,.<>?'};
-function rnd(max){
-  const a=new Uint32Array(1),lim=Math.floor(4294967296/max)*max;
-  do{crypto.getRandomValues(a)}while(a[0]>=lim);
-  return a[0]%max;
+const bgCv=$('bgCanvas'),bgSt=$('bgSt'),bgDl=$('bgDl');
+let bgResult=null,bgBusy=false;
+
+function bgDraw(c){
+  bgCv.width=c.width;bgCv.height=c.height;
+  const g=bgCv.getContext('2d');
+  g.clearRect(0,0,bgCv.width,bgCv.height);
+  g.drawImage(c,0,0);
+  bgCv.hidden=false;$('bgEmpty').hidden=true;
 }
-function genPw(){
-  const len=parseInt($('pwLen').value,10),av=$('pwA').checked;
-  const on=[['pwU','U'],['pwL','L'],['pwD','D'],['pwS','S']].filter(x=>$(x[0]).checked).map(x=>x[1]);
-  if(!on.length){setSt($('pwSt'),'Select at least one character type.','er');return}
-  setSt($('pwSt'),'');
-  const strip=s=>av?s.replace(/[Il1O0o]/g,''):s;
-  const sets=on.map(k=>strip(SETS[k])),pool=sets.join('');
-  const chars=sets.map(s=>s[rnd(s.length)]);
-  while(chars.length<len)chars.push(pool[rnd(pool.length)]);
-  for(let i=chars.length-1;i>0;i--){const j=rnd(i+1);[chars[i],chars[j]]=[chars[j],chars[i]]}
-  const pw=chars.slice(0,len).join('');
-  $('pwOut').value=pw;
-  const bits=Math.round(len*Math.log2(pool.length));
-  const lv=bits<40?['Weak','#fb7185']:bits<60?['Fair','#fbbf24']:bits<80?['Good','#a3e635']:['Strong','#4ade80'];
-  const bar=$('pwBar');bar.style.width=Math.min(100,bits/1.28)+'%';bar.style.background=lv[1];
-  $('pwInfo').textContent=lv[0]+' - about '+bits+' bits of entropy';
+function bgLoadImage(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{URL.revokeObjectURL(url);res(im)};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('image'))};
+    im.src=url;
+  });
 }
-$('pwGen').addEventListener('click',genPw);
-$('pwCopy').addEventListener('click',()=>copyText($('pwOut').value,'Password copied.'));
-$('pwLen').addEventListener('input',()=>{$('pwLenV').textContent=$('pwLen').value;genPw()});
-['pwU','pwL','pwD','pwS','pwA'].forEach(i=>$(i).addEventListener('change',genPw));
-genPw();
+async function bgProcess(file){
+  if(bgBusy)return;
+  if(!file||!/^image\//.test(file.type)){toast('Please choose an image file.','er');return}
+  bgBusy=true;bgResult=null;bgDl.disabled=true;
+  let im;
+  try{im=await bgLoadImage(file)}
+  catch(e){bgBusy=false;toast('That image format is not supported by this browser.','er');return}
+  const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));
+  const src=document.createElement('canvas');
+  src.width=Math.max(1,Math.round(im.naturalWidth*k));
+  src.height=Math.max(1,Math.round(im.naturalHeight*k));
+  src.getContext('2d').drawImage(im,0,0,src.width,src.height);
+  bgDraw(src);
+  setSt(bgSt,'Removing background automatically... (first time, a small AI model of about 40 MB downloads)');
+  try{
+    const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+    const rm=mod.removeBackground||mod.default;
+    const blob=await new Promise(r=>src.toBlob(r,'image/png'));
+    const out=await rm(blob,{progress:(key,cur,tot)=>{
+      if(tot)setSt(bgSt,(/fetch/i.test(key)?'Downloading AI model':'Removing background')+'... '+Math.round(cur/tot*100)+'%');
+    }});
+    const url=URL.createObjectURL(out),cut=new Image();
+    await new Promise((res,rej)=>{cut.onload=res;cut.onerror=rej;cut.src=url});
+    const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
+    c.getContext('2d').drawImage(cut,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    bgResult=c;bgDraw(c);bgDl.disabled=false;
+    setSt(bgSt,'Done! Background removed. Press Download PNG.','ok');
+  }catch(e){
+    setSt(bgSt,'Could not remove the background. Check your internet connection (needed for the AI model) and try again.','er');
+  }finally{
+    bgBusy=false;
+  }
+}
+$('bgFile').addEventListener('change',e=>{bgProcess(e.target.files[0]);e.target.value=''});
+const bgDrop=$('bgDrop');
+['dragenter','dragover'].forEach(t=>bgDrop.addEventListener(t,e=>{e.preventDefault();bgDrop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>bgDrop.addEventListener(t,e=>{e.preventDefault();bgDrop.classList.remove('over')}));
+bgDrop.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files[0])bgProcess(e.dataTransfer.files[0])});
+bgDl.addEventListener('click',()=>{
+  if(!bgResult){toast('Upload a photo first.','er');return}
+  bgResult.toBlob(b=>{
+    if(b){downloadBlob(b,'background-removed.png');toast('Downloaded.','ok')}
+    else toast('Download failed.','er');
+  },'image/png');
+});
 
 /* =====================================================
    CONTACT MODAL
 ===================================================== */
-/* ---------- FREE AI ASSISTANT ---------- */
-const aiLog=$('aiLog'),aiIn=$('aiIn'),aiSend=$('aiSend'),aiHist=[];let aiBusy=false;
-const AI_SYS="You are Sahil AI, a friendly free assistant built by Sahil Pathak. Reply in the same language the user writes in (English, Hindi or Hinglish). Specialities: (1) YouTube growth: titles, thumbnails, hooks, hashtags, retention, SEO, posting strategy - give concrete, actionable steps. (2) Maths: solve step by step, show the working clearly and put the final answer on its own line. Be concise and honest and never invent statistics.";
-function addMsg(text,who){const m=h('div','msg '+who);if(who==='a')m.append(h('span','lbl','Sahil AI'));const t=h('div',null,text);m.append(t);aiLog.append(m);aiLog.scrollTop=aiLog.scrollHeight;return t}
-function calc(src){
-  const s=src.toLowerCase().replace(/\u00d7/g,'*').replace(/\u00f7/g,'/').replace(/\*\*/g,'^').replace(/\s+/g,'').replace(/^=+|=+$/g,'');
-  let i=0;const peek=()=>s[i];
-  const fns={sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,ln:Math.log,log:Math.log10,
-    sin:x=>Math.sin(x*Math.PI/180),cos:x=>Math.cos(x*Math.PI/180),tan:x=>Math.tan(x*Math.PI/180)};
-  function num(){const m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])}
-  function fact(n){if(n<0||n>170||Math.floor(n)!==n)throw 0;let r=1;for(let k=2;k<=n;k++)r*=k;return r}
-  function prim(){
-    let v;
-    if(peek()==='('){i++;v=expr();if(peek()!==')')throw 0;i++}
-    else if(/[a-z]/.test(peek()||'')){
-      const m=/^[a-z]+/.exec(s.slice(i))[0];i+=m.length;
-      if(m==='pi')v=Math.PI;
-      else if(m==='e')v=Math.E;
-      else{const f=fns[m];if(!f||peek()!=='(')throw 0;i++;const a=expr();if(peek()!==')')throw 0;i++;v=f(a)}
-    }else v=num();
-    while(peek()==='!'){i++;v=fact(v)}
-    if(peek()==='%'){i++;v=v/100}
-    return v;
-  }
-  function pow(){const b=prim();if(peek()==='^'){i++;return Math.pow(b,unary())}return b}
-  function unary(){if(peek()==='-'){i++;return -unary()}if(peek()==='+'){i++;return unary()}return pow()}
-  function term(){let v=unary();while(peek()==='*'||peek()==='/'){const o=s[i++],r=unary();v=o==='*'?v*r:v/r}return v}
-  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++],r=term();v=o==='+'?v+r:v-r}return v}
-  const r=expr();if(i!==s.length||!isFinite(r))throw 0;return r;
-}
-function offlineTips(q){
-  if(/youtube|viral|views|subscriber|thumbnail|title|hashtag|shorts|channel|video/i.test(q))
-    return '\n\nMeanwhile, proven basics:\n1. Hook viewers in the first 3 seconds.\n2. Use a clear, high-contrast thumbnail with 3-4 big words.\n3. Put the main keyword at the start of the title.\n4. Keep videos tight and cut every slow part to improve retention.\n5. Add 3-5 relevant hashtags and a keyword-rich description.\n6. Post consistently and reply to early comments.';
-  if(/\d/.test(q))return '\n\nFor arithmetic, type an expression such as (12+8)*3^2/4 and it is solved instantly on your device.';
-  return '\n\nPlease try again in a minute.';
-}
-async function aiAsk(q){
-  q=(q||'').trim();if(!q||aiBusy)return;
-  addMsg(q,'u');aiIn.value='';
-  if(q.length<120&&/\d/.test(q)&&/[+\-*\/^%!\u00d7\u00f7(]/.test(q)&&/^[\d\s+\-*\/^().%!=a-z\u00d7\u00f7]+$/i.test(q)){
-    try{const r=calc(q);addMsg(q.replace(/=+$/,'').trim()+' = '+parseFloat(r.toPrecision(12))+'\n(calculated on your device; angles in degrees)','a');return}catch(e){}
-  }
-  aiBusy=true;aiSend.disabled=true;
-  const box=addMsg('Sahil AI is thinking...','a');box.classList.add('think');
-  aiHist.push({role:'user',content:q});
-  try{
-    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);
-    const r=await fetch('https://text.pollinations.ai/openai',{
-      method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
-      body:JSON.stringify({model:'openai',private:true,messages:[{role:'system',content:AI_SYS}].concat(aiHist.slice(-10))})
-    });
-    clearTimeout(to);
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const d=await r.json(),ans=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
-    if(!ans)throw new Error('empty');
-    box.textContent=String(ans).trim();aiHist.push({role:'assistant',content:String(ans)});
-  }catch(e){
-    aiHist.pop();
-    box.textContent='The free AI service is busy or unreachable right now.'+offlineTips(q);
-  }finally{box.classList.remove('think');aiBusy=false;aiSend.disabled=false;aiLog.scrollTop=aiLog.scrollHeight}
-}
-aiSend.addEventListener('click',()=>aiAsk(aiIn.value));
-aiIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiAsk(aiIn.value)}});
-$('aiChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aiAsk(b.dataset.q)});
-addMsg('Welcome to Sahil AI! I am your free assistant for YouTube growth (viral tips, titles, hooks and hashtags) and for maths problems, solved step by step. Ask me in English, Hindi or Hinglish.','a');
-
-/* ---------- BACKGROUND REMOVER ---------- */
-let bgSrc=null,bgRes=null,bgMode='ai',bgBusy=false;
-const bgCv=$('bgCanvas'),bgSt=$('bgSt');
-function bgRender(){
-  if(!bgSrc)return;
-  const src=bgRes||bgSrc,g=bgCv.getContext('2d');
-  bgCv.width=src.width;bgCv.height=src.height;
-  g.clearRect(0,0,bgCv.width,bgCv.height);
-  const f=$('bgFill').value;
-  if(bgRes&&f!=='transparent'){g.fillStyle=f==='custom'?$('bgCustom').value:f;g.fillRect(0,0,bgCv.width,bgCv.height)}
-  g.drawImage(src,0,0);
-}
-function bgLoad(f){
-  if(!f||!/^image\//.test(f.type)){toast('Please choose an image file.','er');return}
-  const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{
-    const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));
-    const c=document.createElement('canvas');
-    c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
-    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
-    bgSrc=c;bgRes=null;bgCv.hidden=false;$('bgEmpty').hidden=true;
-    $('bgRun').disabled=false;$('bgReset').disabled=false;$('bgDl').disabled=true;
-    bgRender();
-    setSt(bgSt,bgMode==='ai'?'Photo loaded. Press "Remove background".':'Photo loaded. Tap the background colour on the image.','ok');
-  };
-  im.onerror=()=>{URL.revokeObjectURL(url);toast('That image format is not supported by this browser.','er')};
-  im.src=url;
-}
-async function bgRunAI(){
-  if(!bgSrc||bgBusy)return;
-  bgBusy=true;$('bgRun').disabled=true;
-  setSt(bgSt,'Loading the AI model (first run downloads about 40 MB)...');
-  try{
-    const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
-    const rm=mod.removeBackground||mod.default;
-    const inBlob=await new Promise(r=>bgSrc.toBlob(r,'image/png'));
-    const out=await rm(inBlob,{progress:(key,cur,tot)=>{
-      if(tot)setSt(bgSt,(/fetch/.test(key)?'Downloading model':'Processing')+' ... '+Math.round(cur/tot*100)+'%');
-    }});
-    const url=URL.createObjectURL(out),im=new Image();
-    await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=url});
-    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
-    c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(url);
-    bgRes=c;bgRender();$('bgDl').disabled=false;
-    setSt(bgSt,'Done! Pick a background below and download.','ok');
-  }catch(e){
-    setSt(bgSt,'The AI model could not load (it needs an internet connection). Try the Colour pick mode instead.','er');
-  }finally{bgBusy=false;$('bgRun').disabled=false}
-}
-function removeColorAt(x,y){
-  const base=bgRes||bgSrc,w=base.width,h=base.height;
-  x=Math.max(0,Math.min(w-1,Math.floor(x)));y=Math.max(0,Math.min(h-1,Math.floor(y)));
-  const id=base.getContext('2d').getImageData(0,0,w,h),d=id.data,si=(y*w+x)*4;
-  if(d[si+3]===0)return false;
-  const sr=d[si],sg=d[si+1],sb=d[si+2],tol=+$('bgTol').value,t2=tol*tol;
-  const match=i=>{
-    if(d[i+3]===0)return false;
-    const dr=d[i]-sr,dg=d[i+1]-sg,db=d[i+2]-sb;
-    return dr*dr+dg*dg+db*db<=t2;
-  };
-  if($('bgContig').checked){
-    const seen=new Uint8Array(w*h),stack=new Int32Array(w*h);let sp=0;
-    stack[sp++]=y*w+x;seen[y*w+x]=1;
-    while(sp){
-      const p=stack[--sp],px=p%w,py=(p-px)/w,i=p*4;
-      if(!match(i))continue;
-      d[i+3]=0;
-      if(px>0&&!seen[p-1]){seen[p-1]=1;stack[sp++]=p-1}
-      if(px<w-1&&!seen[p+1]){seen[p+1]=1;stack[sp++]=p+1}
-      if(py>0&&!seen[p-w]){seen[p-w]=1;stack[sp++]=p-w}
-      if(py<h-1&&!seen[p+w]){seen[p+w]=1;stack[sp++]=p+w}
-    }
-  }else{
-    for(let i=0;i<d.length;i+=4)if(match(i))d[i+3]=0;
-  }
-  const out=document.createElement('canvas');out.width=w;out.height=h;
-  out.getContext('2d').putImageData(id,0,0);bgRes=out;return true;
-}
-bgCv.addEventListener('click',e=>{
-  if(!bgSrc||bgMode!=='color')return;
-  const r=bgCv.getBoundingClientRect();
-  const x=(e.clientX-r.left)*bgCv.width/r.width,y=(e.clientY-r.top)*bgCv.height/r.height;
-  if(removeColorAt(x,y)){bgRender();$('bgDl').disabled=false;setSt(bgSt,'Removed. Tap more areas, or download your PNG.','ok')}
-  else toast('That area is already transparent.');
-});
-$('bgModes').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  [...$('bgModes').children].forEach(x=>x.classList.toggle('on',x===b));
-  bgMode=b.dataset.m;
-  $('bgColorCtl').hidden=bgMode!=='color';$('bgRun').hidden=bgMode==='color';
-  if(bgSrc)setSt(bgSt,bgMode==='ai'?'Press "Remove background".':'Tap the background colour on the image.');
-});
-$('bgTol').addEventListener('input',()=>{$('bgTolV').textContent=$('bgTol').value});
-$('bgRun').addEventListener('click',bgRunAI);
-$('bgReset').addEventListener('click',()=>{if(!bgSrc)return;bgRes=null;bgRender();$('bgDl').disabled=true;setSt(bgSt,'Reset to the original photo.')});
-$('bgFill').addEventListener('change',()=>{$('bgCustomWrap').hidden=$('bgFill').value!=='custom';bgRender()});
-$('bgCustom').addEventListener('input',bgRender);
-$('bgDl').addEventListener('click',()=>{
-  if(!bgRes){toast('Remove the background first.','er');return}
-  bgCv.toBlob(b=>{if(b){downloadBlob(b,'background-removed.png');toast('Downloaded.','ok')}else toast('Download failed.','er')},'image/png');
-});
-$('bgFile').addEventListener('change',e=>{bgLoad(e.target.files[0]);e.target.value=''});
-const bgDrop=$('bgDrop');
-['dragenter','dragover'].forEach(t=>bgDrop.addEventListener(t,e=>{e.preventDefault();bgDrop.classList.add('over')}));
-['dragleave','drop'].forEach(t=>bgDrop.addEventListener(t,e=>{e.preventDefault();bgDrop.classList.remove('over')}));
-bgDrop.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files[0])bgLoad(e.dataTransfer.files[0])});
-
-/* ---------- TEXT EDITOR ---------- */
-const tx=$('txArea'),txHist=[];let txT=null;
-function txStats(){
-  const v=tx.value,words=(v.trim().match(/\S+/g)||[]).length;
-  $('stW').textContent=words;$('stC').textContent=v.length;
-  $('stN').textContent=v.replace(/\s/g,'').length;
-  $('stL').textContent=v?v.split('\n').length:0;
-  const m=Math.ceil(words/200);
-  $('stR').textContent=words?(m<1?'<1':m)+' min':'0 min';
-}
-function txSave(){clearTimeout(txT);txT=setTimeout(()=>{try{localStorage.setItem('sp_text',tx.value)}catch(e){}},400)}
-try{const sv=localStorage.getItem('sp_text');if(sv)tx.value=sv}catch(e){}
-txStats();
-const TX={
-  upper:s=>s.toUpperCase(),
-  lower:s=>s.toLowerCase(),
-  title:s=>s.toLowerCase().replace(/(^|[\s\-_("'\[])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
-  sentence:s=>s.toLowerCase().replace(/(^\s*|[.!?।]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
-  trim:s=>s.split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n'),
-  blank:s=>s.split('\n').filter(l=>l.trim()!=='').join('\n'),
-  dedupe:s=>{const seen=new Set();return s.split('\n').filter(l=>{const k=l.trim();if(!k)return true;if(seen.has(k))return false;seen.add(k);return true}).join('\n')},
-  sort:s=>s.split('\n').sort((a,b)=>a.localeCompare(b)).join('\n'),
-  reverse:s=>s.split('\n').reverse().join('\n')
-};
-$('txBar').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const a=b.dataset.act;
-  if(a==='undo'){
-    if(!txHist.length){toast('Nothing to undo.');return}
-    tx.value=txHist.pop();txStats();txSave();return;
-  }
-  if(!tx.value.trim()){toast('Type some text first.','er');return}
-  txHist.push(tx.value);if(txHist.length>60)txHist.shift();
-  tx.value=TX[a](tx.value);txStats();txSave();
-});
-tx.addEventListener('input',()=>{txStats();txSave()});
-$('txRep').addEventListener('click',()=>{
-  const f=$('txFind').value;
-  if(!f){toast('Enter the text to find.','er');return}
-  const re=new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$('txCase').checked?'g':'gi');
-  let n=0;const before=tx.value;
-  const res=before.replace(re,()=>{n++;return $('txRepl').value});
-  if(!n){toast('No matches found.','er');return}
-  txHist.push(before);tx.value=res;txStats();txSave();
-  toast('Replaced '+n+' match'+(n===1?'':'es')+'.','ok');
-});
-$('txCopy').addEventListener('click',()=>copyText(tx.value,'Text copied.'));
-$('txDl').addEventListener('click',()=>{
-  if(!tx.value){toast('Nothing to download.','er');return}
-  downloadBlob(new Blob([tx.value],{type:'text/plain;charset=utf-8'}),'my-text.txt');
-});
-$('txClear').addEventListener('click',()=>{
-  if(!tx.value)return;
-  if(!confirm('Clear all text?'))return;
-  txHist.push(tx.value);tx.value='';txStats();txSave();
-});
-
-/* ---------- DEVELOPER TOOLBOX ---------- */
-const dvIn=$('dvIn'),dvOut=$('dvOut'),dvSt=$('dvSt');let dvTab='hash',dvSeq=0;
-function dvShow(){document.querySelectorAll('.dg').forEach(g=>{g.hidden=g.dataset.for!==dvTab})}
-function dvB64e(s){const by=new TextEncoder().encode(s);let bin='';for(let i=0;i<by.length;i++)bin+=String.fromCharCode(by[i]);return btoa(bin)}
-function dvB64d(s){
-  s=s.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
-  const bin=atob(s),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
-  return new TextDecoder('utf-8',{fatal:true}).decode(by);
-}
-function dvJsonErr(e,text){
-  const msg=e.message||String(e);let line,col,m=/line (\d+) column (\d+)/i.exec(msg);
-  if(m){line=+m[1];col=+m[2]}
-  else{m=/position (\d+)/i.exec(msg);if(m){const before=text.slice(0,+m[1]).split('\n');line=before.length;col=before[before.length-1].length+1}}
-  return 'Invalid JSON: '+msg+(line?' (line '+line+', column '+col+')':'');
-}
-async function dvHash(){
-  const v=dvIn.value,seq=++dvSeq;
-  if(!v){dvOut.value='';setSt(dvSt,'');return}
-  if(!(window.crypto&&crypto.subtle)){setSt(dvSt,'SHA-256 needs HTTPS or localhost.','er');return}
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
-  if(seq!==dvSeq)return;
-  dvOut.value=Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
-  setSt(dvSt,'SHA-256 hash (updates as you type).','ok');
-}
-function dvRun(fn,label){
-  try{dvOut.value=fn(dvIn.value);setSt(dvSt,label+' successful.','ok')}
-  catch(e){dvOut.value='';setSt(dvSt,'Error: the input is not valid for '+label.toLowerCase()+'.','er')}
-}
-function dvJson(mode){
-  const t=dvIn.value;
-  if(!t.trim()){setSt(dvSt,'Enter some JSON first.','er');return}
-  try{
-    const o=JSON.parse(t);
-    if(mode==='jb')dvOut.value=JSON.stringify(o,null,2);
-    else if(mode==='jm')dvOut.value=JSON.stringify(o);
-    else dvOut.value='Valid JSON';
-    setSt(dvSt,'Valid JSON.','ok');
-  }catch(e){dvOut.value='';setSt(dvSt,dvJsonErr(e,t),'er')}
-}
-$('dvTabs').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  [...$('dvTabs').children].forEach(x=>x.classList.toggle('on',x===b));
-  dvTab=b.dataset.t;dvShow();dvOut.value='';setSt(dvSt,'');
-  if(dvTab==='hash')dvHash();
-});
-dvIn.addEventListener('input',()=>{if(dvTab==='hash')dvHash()});
-document.querySelectorAll('.dg button[data-a]').forEach(b=>b.addEventListener('click',()=>{
-  const a=b.dataset.a;
-  if(a==='b64e')dvRun(dvB64e,'Base64 encode');
-  else if(a==='b64d')dvRun(dvB64d,'Base64 decode');
-  else if(a==='urle')dvRun(encodeURIComponent,'URL encode');
-  else if(a==='urld')dvRun(decodeURIComponent,'URL decode');
-  else dvJson(a);
-}));
-$('dvCopy').addEventListener('click',()=>copyText(dvOut.value,'Output copied.'));
-$('dvUse').addEventListener('click',()=>{if(!dvOut.value){toast('Nothing to move.','er');return}dvIn.value=dvOut.value;dvOut.value='';if(dvTab==='hash')dvHash()});
-$('dvClear').addEventListener('click',()=>{dvIn.value='';dvOut.value='';setSt(dvSt,'')});
-dvShow();
-
-/* ---------- contact modal ---------- */
 const mbg=$('mbg'),cf=$('cf'),cc=$('cc');let lastF=null;
 function openM(){
   lastF=document.activeElement;cf.hidden=false;cc.classList.remove('show');$('cerr').textContent='';
